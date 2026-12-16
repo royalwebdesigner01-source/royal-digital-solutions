@@ -1,0 +1,1264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+
+<title>Royal Digital Solutions | Digital Excellence</title>
+<meta name="description" content="Royal Digital Solutions provides professional website design, web development, e-commerce, SEO, logo design and app development services.">
+<meta name="keywords" content="Royal Digital Solutions, Website Design, Web Development, SEO, E-commerce, Logo Design, App Development">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --bg:#08090d;
+  --surface:#11131a;
+  --surface2:#171a22;
+  --gold:#d5ad62;
+  --gold2:#f0d49a;
+  --white:#f8f7f3;
+  --muted:#a4a5ad;
+  --border:rgba(213,173,98,.19);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit}
+button {font-family:inherit;cursor:pointer}
+
+.container {
+  width:min(1160px,91%);
+  margin:auto;
+}
+
+.gold {color:var(--gold)}
+.section {padding:100px 0}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.section-heading small {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-weight:700;
+  font-size:12px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,45px);
+  margin:12px 0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  max-width:600px;
+  margin:auto;
+}
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:13px 23px;
+  border-radius:5px;
+  font-weight:700;
+  transition:.3s;
+  border:1px solid var(--gold);
+}
+
+.btn-primary {
+  background:var(--gold);
+  color:#111;
+}
+
+.btn-outline {
+  color:var(--gold);
+  background:transparent;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px rgba(213,173,98,.15);
+}
+
+/* NAVIGATION */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(8,9,13,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar {
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.logo-symbol {
+  width:43px;
+  height:43px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  border-radius:4px;
+}
+
+.logo-text strong {
+  display:block;
+  font-size:15px;
+  letter-spacing:1px;
+}
+
+.logo-text span {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+  list-style:none;
+}
+
+.nav-links a {
+  font-size:13px;
+  color:#ddd;
+  transition:.3s;
+}
+
+.nav-links a:hover {color:var(--gold)}
+
+.menu-btn {
+  display:none;
+  background:none;
+  color:var(--gold);
+  border:1px solid var(--border);
+  padding:8px 12px;
+  font-size:23px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 85% 40%,rgba(173,126,48,.15),transparent 42%),
+    linear-gradient(120deg,#08090d,#10121a);
+}
+
+.hero:after {
+  content:"R";
+  position:absolute;
+  right:7%;
+  top:4%;
+  font-family:'Playfair Display',serif;
+  font-size:440px;
+  font-weight:800;
+  line-height:1;
+  color:rgba(213,173,98,.035);
+  pointer-events:none;
+}
+
+.hero-content {
+  max-width:720px;
+  position:relative;
+  z-index:2;
+  padding:100px 0;
+}
+
+.hero-label {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:700;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,7vw,76px);
+  line-height:1.13;
+  margin:25px 0;
+}
+
+.hero h1 span {color:var(--gold)}
+
+.hero p {
+  color:var(--muted);
+  max-width:570px;
+  font-size:16px;
+  margin-bottom:32px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.hero-note {
+  margin-top:55px;
+  color:#777;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* STATS */
+
+.stats {
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:#0d0f14;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+}
+
+.stat {
+  padding:27px 15px;
+  text-align:center;
+  border-right:1px solid var(--border);
+}
+
+.stat:last-child {border:0}
+
+.stat h3 {
+  color:var(--gold);
+  font-size:20px;
+}
+
+.stat p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about-art {
+  min-height:390px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(circle at center,rgba(213,173,98,.14),transparent 60%),
+    var(--surface);
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.about-emblem {
+  width:180px;
+  height:180px;
+  border:2px solid var(--gold);
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:100px;
+  outline:1px solid rgba(213,173,98,.3);
+  outline-offset:12px;
+}
+
+.about-content h2 {
+  font-family:'Playfair Display',serif;
+  font-size:39px;
+  line-height:1.2;
+  margin:14px 0 22px;
+}
+
+.about-content p {
+  color:var(--muted);
+  margin-bottom:18px;
+}
+
+.about-tag {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+}
+
+/* SERVICES */
+
+.services {background:#0d0f14}
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.service-card {
+  padding:30px 25px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  transition:.3s;
+  border-radius:7px;
+}
+
+.service-card:hover {
+  transform:translateY(-7px);
+  border-color:var(--gold);
+  background:#171820;
+}
+
+.service-icon {
+  width:53px;
+  height:53px;
+  border:1px solid var(--border);
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:24px;
+  border-radius:5px;
+  margin-bottom:22px;
+}
+
+.service-card h3 {font-size:19px;margin-bottom:12px}
+
+.service-card p {
+  color:var(--muted);
+  font-size:14px;
+  min-height:70px;
+}
+
+.service-link {
+  color:var(--gold);
+  display:inline-block;
+  margin-top:18px;
+  font-size:13px;
+}
+
+/* PROCESS */
+
+.process-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.process-card {
+  border-top:2px solid var(--gold);
+  background:var(--surface);
+  padding:25px 20px;
+}
+
+.process-card span {
+  color:var(--gold);
+  font-size:28px;
+  font-family:'Playfair Display',serif;
+}
+
+.process-card h3 {margin:12px 0}
+.process-card p {font-size:13px;color:var(--muted)}
+
+/* PROJECTS */
+
+.projects {background:#0d0f14}
+
+.projects-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.project-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+}
+
+.project-visual {
+  height:180px;
+  display:grid;
+  place-items:center;
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  color:var(--gold);
+  background:linear-gradient(135deg,#20212a,#101116);
+}
+
+.project-info {padding:22px}
+.project-info h3 {margin-bottom:8px}
+.project-info p {color:var(--muted);font-size:13px}
+
+/* PRICING */
+
+.pricing-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.price-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:30px 25px;
+  border-radius:7px;
+}
+
+.price-card.featured {
+  border-color:var(--gold);
+  transform:translateY(-8px);
+}
+
+.price-card small {
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+.price-card h3 {
+  font-size:23px;
+  margin:12px 0;
+}
+
+.price-card p {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:22px;
+}
+
+.price-card ul {
+  list-style:none;
+  margin-bottom:25px;
+}
+
+.price-card li {
+  color:#ccc;
+  font-size:13px;
+  padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+/* CONTACT */
+
+.contact {background:#0d0f14}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:45px;
+}
+
+.contact-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  margin-bottom:18px;
+}
+
+.contact-info p {
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
+.contact-item {
+  padding:17px;
+  border:1px solid var(--border);
+  margin-bottom:12px;
+  background:var(--surface);
+}
+
+.contact-item span {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.contact-item p {margin:5px 0 0;color:#eee;font-size:14px}
+
+.contact-form {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:7px;
+}
+
+.contact-form h3 {margin-bottom:22px}
+
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.field {margin-bottom:17px}
+
+.field label {
+  display:block;
+  font-size:12px;
+  margin-bottom:7px;
+  color:#ddd;
+}
+
+.field input,.field select,.field textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #30313a;
+  background:#0b0c11;
+  color:white;
+  border-radius:4px;
+  outline:none;
+  font:inherit;
+  font-size:14px;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color:var(--gold);
+}
+
+.field textarea {
+  resize:vertical;
+  min-height:110px;
+}
+
+.form-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.form-actions button {font-size:13px}
+
+/* CTA */
+
+.cta {
+  padding:85px 0;
+  text-align:center;
+  background:linear-gradient(120deg,#18130b,#101116);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.cta h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,45px);
+  margin-bottom:15px;
+}
+
+.cta p {color:var(--muted);margin-bottom:25px}
+
+/* FOOTER */
+
+footer {
+  background:#07080b;
+  padding:55px 0 20px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:35px;
+}
+
+.footer-about p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:18px;
+  max-width:350px;
+}
+
+footer h4 {color:var(--gold);margin-bottom:17px}
+
+.footer-links a {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin:10px 0;
+}
+
+.footer-links a:hover {color:var(--gold)}
+
+.copyright {
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  color:#777;
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* WHATSAPP FLOAT */
+
+.whatsapp {
+  position:fixed;
+  bottom:23px;
+  right:20px;
+  z-index:999;
+  background:#20c66b;
+  color:white;
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:25px;
+  box-shadow:0 5px 25px #0008;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .nav-links {
+    gap:13px;
+  }
+  .nav-links a {font-size:11px}
+  .about-grid {gap:30px}
+  .services-grid,.projects-grid {grid-template-columns:repeat(2,1fr)}
+  .process-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px) {
+  .navbar {min-height:70px}
+  .menu-btn {display:block}
+  .nav-links {
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    background:#0d0f14;
+    padding:15px 5%;
+    border-bottom:1px solid var(--border);
+    gap:0;
+  }
+  .nav-links.active {display:flex}
+  .nav-links a {
+    display:block;
+    padding:13px;
+    font-size:14px;
+  }
+  .hero {min-height:570px}
+  .hero-content {padding:80px 0}
+  .hero:after {font-size:260px;top:20%}
+  .section {padding:75px 0}
+  .about-grid,.contact-grid {grid-template-columns:1fr}
+  .about-art {min-height:270px}
+  .about-emblem {width:130px;height:130px;font-size:75px}
+  .services-grid,.projects-grid,.pricing-grid {grid-template-columns:1fr}
+  .price-card.featured {transform:none}
+  .stats-grid {grid-template-columns:1fr}
+  .stat {border-right:0;border-bottom:1px solid var(--border)}
+  .stat:last-child {border:0}
+  .footer-grid {grid-template-columns:1fr;gap:25px}
+  .form-row {grid-template-columns:1fr}
+}
+
+@media(max-width:400px) {
+  .logo-text strong {font-size:12px}
+  .logo-text span {font-size:8px}
+  .hero h1 {font-size:40px}
+  .hero-buttons .btn {width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">
+      <div class="logo-symbol">R</div>
+      <div class="logo-text">
+        <strong>ROYAL DIGITAL</strong>
+        <span>SOLUTIONS</span>
+      </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-label">WELCOME TO ROYAL DIGITAL SOLUTIONS</div>
+
+      <h1>We Build Your<br><span>Digital Future.</span></h1>
+
+      <p>
+        Transform your ideas into powerful digital experiences.
+        We create professional websites, online stores and digital
+        solutions that help businesses grow.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Start Your Project ↗</a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+
+      <div class="hero-note">DESIGN · DEVELOPMENT · DIGITAL GROWTH</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat">
+      <h3>Creative Design</h3>
+      <p>Unique digital experiences</p>
+    </div>
+    <div class="stat">
+      <h3>Modern Technology</h3>
+      <p>Smart development solutions</p>
+    </div>
+    <div class="stat">
+      <h3>Client Focused</h3>
+      <p>Solutions built around your goals</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <div class="container about-grid">
+
+    <div class="about-art">
+      <div class="about-emblem">R</div>
+    </div>
+
+    <div class="about-content">
+      <div class="about-tag">ABOUT OUR COMPANY</div>
+      <h2>Building Brands.<br><span class="gold">Creating Digital Excellence.</span></h2>
+
+      <p>
+        Royal Digital Solutions is a digital service brand focused
+        on helping businesses establish and grow their online presence.
+      </p>
+
+      <p>
+        From professional website design to e-commerce development,
+        SEO and mobile applications, we aim to deliver creative,
+        modern and practical digital solutions.
+      </p>
+
+      <a href="#contact" class="btn btn-outline">Work With Us ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="section services" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>WHAT WE DO</small>
+      <h2>Our <span class="gold">Services</span></h2>
+      <p>Complete digital solutions to take your business to the next level.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">✦</div>
+        <h3>Website Design</h3>
+        <p>Beautiful, professional and user-friendly website designs for your brand.</p>
+        <a href="#contact" class="service-link">Get Started ↗</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⌘</div>
+        <h3>Website Development</h3>
+        <p>Fast, responsive and modern websites built for your business needs.</p>
+        <a href="#contact" class="service-link">Get Started ↗</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">▣</div>
+        <h3>E-commerce Website</h3>
+        <p>Online shopping websites to showcase products and grow your sales.</p>
+        <a href="#contact" class="service-link">Get Started ↗</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⌕</div>
+        <h3>SEO Services</h3>
+        <p>Search engine optimization to improve your website visibility online.</p>
+        <a href="#contact" class="service-link">Get Started ↗</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">◇</div>
+        <h3>Logo Design</h3>
+        <p>Creative brand identities and memorable logos for your business.</p>
+        <a href="#contact" class="service-link">Get Started ↗</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">▤</div>
+        <h3>App Development</h3>
+        <p>Modern mobile application solutions designed around your ideas.</p>
+        <a href="#contact" class="service-link">Get Started ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <small>HOW WE WORK</small>
+      <h2>Our Working <span class="gold">Process</span></h2>
+      <p>A simple and transparent process from idea to launch.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-card">
+        <span>01</span>
+        <h3>Discussion</h3>
+        <p>We understand your business and project requirements.</p>
+      </div>
+      <div class="process-card">
+        <span>02</span>
+        <h3>Planning</h3>
+        <p>We plan the design, features and development approach.</p>
+      </div>
+      <div class="process-card">
+        <span>03</span>
+        <h3>Development</h3>
+        <p>We build and review your digital project.</p>
+      </div>
+      <div class="process-card">
+        <span>04</span>
+        <h3>Delivery</h3>
+        <p>We prepare your completed project for launch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section projects" id="projects">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>OUR PORTFOLIO</small>
+      <h2>Selected <span class="gold">Projects</span></h2>
+      <p>Explore the types of digital projects we can create.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-visual">BUSINESS</div>
+        <div class="project-info">
+          <h3>Business Website</h3>
+          <p>Professional online presence for businesses and brands.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual">E-COMMERCE</div>
+        <div class="project-info">
+          <h3>Online Store</h3>
+          <p>Product showcase and online shopping experience.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual">CREATIVE</div>
+        <div class="project-info">
+          <h3>Brand Identity</h3>
+          <p>Logo and visual identity design for growing brands.</p>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center;color:#777;font-size:12px;margin-top:22px">
+      These are illustrative project categories, not verified client projects.
+    </p>
+  </div>
+</section>
+
+<!-- PRICING -->
+
+<section class="section" id="pricing">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>OUR PRICING</small>
+      <h2>Choose Your <span class="gold">Solution</span></h2>
+      <p>Every business has different needs. Contact us for a custom quotation.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <small>01 / STARTER</small>
+        <h3>Basic Website</h3>
+        <p>For individuals and small businesses.</p>
+        <ul>
+          <li>✓ Professional website design</li>
+          <li>✓ Mobile responsive layout</li>
+          <li>✓ Basic contact section</li>
+          <li>✓ Essential website pages</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+
+      <div class="price-card featured">
+        <small>02 / BUSINESS</small>
+        <h3>Business Website</h3>
+<p>For businesses looking for a strong online presence.</p>
+        <ul>
+          <li>✓ Custom website design</li>
+          <li>✓ Multiple website pages</li>
+          <li>✓ Contact integration</li>
+          <li>✓ Basic SEO setup</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get a Quote</a>
+      </div>
+
+      <div class="price-card">
+        <small>03 / ADVANCED</small>
+        <h3>E-commerce</h3>
+        <p>For businesses ready to sell online.</p>
+        <ul>
+          <li>✓ Online store design</li>
+          <li>✓ Product showcase</li>
+          <li>✓ Shopping features</li>
+          <li>✓ Custom requirements</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>GET IN TOUCH</small>
+      <h2>Let's Build Something <span class="gold">Great.</span></h2>
+      <p>Have an idea? Tell us about your project.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h3>Let's Talk About Your Project</h3>
+        <p>Contact Royal Digital Solutions to discuss your website, design or app development requirements.</p>
+
+        <div class="contact-item">
+          <span>WHATSAPP</span>
+          <p>Direct project enquiries</p>
+        </div>
+
+        <div class="contact-item">
+          <span>EMAIL</span>
+          <p>Professional enquiries</p>
+        </div>
+
+        <div class="contact-item">
+          <span>BUSINESS</span>
+          <p>Royal Digital Solutions</p>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <h3>Request a Free Consultation</h3>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your Name *</label>
+            <input id="name" type="text" placeholder="Enter your name" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input id="phone" type="tel" placeholder="Enter phone number" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="Enter your email">
+        </div>
+
+        <div class="field">
+          <label for="service">Select Service *</label>
+          <select id="service" required>
+            <option value="">Choose a service</option>
+            <option>Website Design</option>
+            <option>Website Development</option>
+            <option>E-commerce Website</option>
+            <option>SEO Services</option>
+            <option>Logo Design</option>
+            <option>App Development</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Project Details *</label>
+          <textarea id="message" placeholder="Tell us about your project..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send via WhatsApp ↗</button>
+          <button type="button" id="emailBtn" class="btn btn-outline">Send via Email ↗</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+  <div class="container">
+    <h2>Your Vision. Our <span class="gold">Digital Expertise.</span></h2>
+    <p>Let's create something remarkable together.</p>
+    <a href="#contact" class="btn btn-primary">Start Your Project ↗</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <a href="#home" class="logo">
+          <div class="logo-symbol">R</div>
+          <div class="logo-text">
+            <strong>ROYAL DIGITAL</strong>
+            <span>SOLUTIONS</span>
+          </div>
+        </a>
+
+        <p>
+          Creating meaningful digital experiences through
+          professional design, development and technology.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Our Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Our Services</h4>
+        <a href="#services">Website Design</a>
+        <a href="#services">Web Development</a>
+        <a href="#services">E-commerce</a>
+        <a href="#services">SEO Services</a>
+        <a href="#services">App Development</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      <span>© <span id="year"></span> Royal Digital Solutions. All Rights Reserved.</span>
+      <span>Designed with Excellence.</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+
+<a href="#" class="whatsapp" id="whatsappFloat" aria-label="WhatsApp">☏</a>
+
+<script>
+/* ===================================
+   ROYAL DIGITAL SOLUTIONS
+   CONTACT SETTINGS
+=================================== */
+
+// Replace these with your real details.
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const BUSINESS_EMAIL = "your-email@example.com";
+
+// Navigation menu
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+  const isOpen = navLinks.classList.toggle("active");
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Current year
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Floating WhatsApp button
+document.getElementById("whatsappFloat").addEventListener("click", function(e) {
+  e.preventDefault();
+
+  if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+    alert("Please add your WhatsApp number in the contact settings.");
+    return;
+  }
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent("Hello Royal Digital Solutions! I would like to know more about your services.");
+
+  window.open(url, "_blank");
+});
+
+// Read enquiry form
+function getFormMessage() {
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !phone || !service || !message) {
+    alert("Please complete all required fields.");
+    return null;
+  }
+
+  return `New Project Enquiry - Royal Digital Solutions
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email || "Not provided"}
+Service: ${service}
+
+Project Details:
+${message}`;
+}
+
+// WhatsApp form submission
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!this.reportValidity()) return;
+
+  const msg = getFormMessage();
+  if (!msg) return;
+
+  if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+    alert("Please configure your WhatsApp number in the JavaScript contact settings.");
+    return;
+  }
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(msg);
+
+  window.open(url, "_blank");
+});
+
+// Email enquiry
+document.getElementById("emailBtn").addEventListener("click", function() {
+  const form = document.getElementById("contactForm");
+
+  if (!form.reportValidity()) return;
+
+  const msg = getFormMessage();
+  if (!msg) return;
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BUSINESS_EMAIL)) {
+    alert("Please configure your business email in the JavaScript contact settings.");
+    return;
+  }
+
+  const subject = encodeURIComponent("New Project Enquiry - Royal Digital Solutions");
+  const body = encodeURIComponent(msg);
+
+  window.location.href =
+    "mailto:" + BUSINESS_EMAIL + "?subject=" + subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
