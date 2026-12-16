@@ -5,10 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090d">
+
 <title>Royal Digital Solutions | Digital Excellence</title>
+
 <link rel="icon" type="image/png" href="/favicon.png">
-<meta name="description" content="Royal Digital Solutions provides professional website design, web development, e-commerce, SEO, logo design and app development services.">
-  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<meta name="description" content="Royal Digital Solutions provides professional website design, web development, e-commerce, SEO, logo design and app development services across Tamil Nadu.">
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="Royal Digital Solutions | Website Design">
 <meta property="og:description" content="Professional Website Design, Development, E-commerce and SEO Services across Tamil Nadu.">
@@ -18,12 +24,13 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Royal Digital Solutions">
 <meta name="twitter:description" content="Professional Website Design and Digital Solutions.">
-  
+
 <meta name="keywords" content="Royal Digital Solutions, Website Design, Web Development, SEO, E-commerce, Logo Design, App Development">
 <meta name="author" content="Royal Digital Solutions">
 <meta name="robots" content="index, follow">
-  <meta name="google-site-verification" content="ezN6ZwRagCO3E0WwG2x3CMeYbMbKyQa7--nT_QPiCko" />
-</style>
+<meta name="google-site-verification" content="ezN6ZwRagCO3E0WwG2x3CMeYbMbKyQa7--nT_QPiCko">
+
+<style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 :root {
@@ -32,9 +39,9 @@
   --surface2:#171a22;
   --gold:#d5ad62;
   --gold2:#f0d49a;
-  --white:#f8f7f3;
-  --muted:#a4a5ad;
-  --border:rgba(213,173,98,.19);
+  --white:#ffffff;
+  --muted:#c3c5ce;
+  --border:rgba(213,173,98,.25);
 }
 
 * {
@@ -52,16 +59,37 @@ body {
   overflow-x:hidden;
 }
 
-a {text-decoration:none;color:inherit}
-button {font-family:inherit;cursor:pointer}
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline:3px solid var(--gold2);
+  outline-offset:3px;
+}
 
 .container {
   width:min(1160px,91%);
   margin:auto;
 }
 
-.gold {color:var(--gold)}
-.section {padding:100px 0}
+.gold {
+  color:var(--gold2);
+}
+
+.section {
+  padding:100px 0;
+}
 
 .section-heading {
   text-align:center;
@@ -69,7 +97,7 @@ button {font-family:inherit;cursor:pointer}
 }
 
 .section-heading small {
-  color:var(--gold);
+  color:var(--gold2);
   letter-spacing:3px;
   font-weight:700;
   font-size:12px;
@@ -91,6 +119,7 @@ button {font-family:inherit;cursor:pointer}
   display:inline-flex;
   justify-content:center;
   align-items:center;
+  min-height:46px;
   padding:13px 23px;
   border-radius:5px;
   font-weight:700;
@@ -100,11 +129,11 @@ button {font-family:inherit;cursor:pointer}
 
 .btn-primary {
   background:var(--gold);
-  color:#111;
+  color:#111111;
 }
 
 .btn-outline {
-  color:var(--gold);
+  color:var(--gold2);
   background:transparent;
 }
 
@@ -119,8 +148,7 @@ header {
   position:sticky;
   top:0;
   z-index:1000;
-  background:rgba(8,9,13,.94);
-  backdrop-filter:blur(15px);
+  background:rgba(8,9,13,.97);
   border-bottom:1px solid var(--border);
 }
 
@@ -142,7 +170,7 @@ header {
   width:43px;
   height:43px;
   border:1px solid var(--gold);
-  color:var(--gold);
+  color:var(--gold2);
   display:grid;
   place-items:center;
   font-family:'Playfair Display',serif;
@@ -157,7 +185,7 @@ header {
 }
 
 .logo-text span {
-  color:var(--gold);
+  color:var(--gold2);
   font-size:9px;
   letter-spacing:3px;
 }
@@ -165,23 +193,31 @@ header {
 .nav-links {
   display:flex;
   align-items:center;
-  gap:25px;
+  gap:20px;
   list-style:none;
 }
 
 .nav-links a {
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  padding:10px;
   font-size:13px;
-  color:#ddd;
+  color:#eeeeee;
   transition:.3s;
 }
 
-.nav-links a:hover {color:var(--gold)}
+.nav-links a:hover {
+  color:var(--gold2);
+}
 
 .menu-btn {
   display:none;
   background:none;
-  color:var(--gold);
+  color:var(--gold2);
   border:1px solid var(--border);
+  min-width:46px;
+  min-height:46px;
   padding:8px 12px;
   font-size:23px;
 }
@@ -208,7 +244,7 @@ header {
   font-size:440px;
   font-weight:800;
   line-height:1;
-  color:rgba(213,173,98,.035);
+  color:rgba(213,173,98,.07);
   pointer-events:none;
 }
 
@@ -220,7 +256,7 @@ header {
 }
 
 .hero-label {
-  color:var(--gold);
+  color:var(--gold2);
   font-size:12px;
   letter-spacing:4px;
   font-weight:700;
@@ -233,7 +269,9 @@ header {
   margin:25px 0;
 }
 
-.hero h1 span {color:var(--gold)}
+.hero h1 span {
+  color:var(--gold2);
+}
 
 .hero p {
   color:var(--muted);
@@ -250,7 +288,7 @@ header {
 
 .hero-note {
   margin-top:55px;
-  color:#777;
+  color:#b8bac2;
   font-size:11px;
   letter-spacing:2px;
 }
@@ -274,11 +312,14 @@ header {
   border-right:1px solid var(--border);
 }
 
-.stat:last-child {border:0}
+.stat:last-child {
+  border:0;
+}
 
-.stat h3 {
-  color:var(--gold);
+.stat-title {
+  color:var(--gold2);
   font-size:20px;
+  font-weight:700;
 }
 
 .stat p {
@@ -312,7 +353,7 @@ header {
   border:2px solid var(--gold);
   display:grid;
   place-items:center;
-  color:var(--gold);
+  color:var(--gold2);
   font-family:'Playfair Display',serif;
   font-size:100px;
   outline:1px solid rgba(213,173,98,.3);
@@ -332,14 +373,16 @@ header {
 }
 
 .about-tag {
-  color:var(--gold);
+  color:var(--gold2);
   font-size:12px;
   letter-spacing:3px;
 }
 
 /* SERVICES */
 
-.services {background:#0d0f14}
+.services {
+  background:#0d0f14;
+}
 
 .services-grid {
   display:grid;
@@ -367,13 +410,16 @@ header {
   border:1px solid var(--border);
   display:grid;
   place-items:center;
-  color:var(--gold);
+  color:var(--gold2);
   font-size:24px;
   border-radius:5px;
   margin-bottom:22px;
 }
 
-.service-card h3 {font-size:19px;margin-bottom:12px}
+.service-card h3 {
+  font-size:19px;
+  margin-bottom:12px;
+}
 
 .service-card p {
   color:var(--muted);
@@ -382,8 +428,10 @@ header {
 }
 
 .service-link {
-  color:var(--gold);
-  display:inline-block;
+  color:var(--gold2);
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   margin-top:18px;
   font-size:13px;
 }
@@ -403,17 +451,25 @@ header {
 }
 
 .process-card span {
-  color:var(--gold);
+  color:var(--gold2);
   font-size:28px;
   font-family:'Playfair Display',serif;
 }
 
-.process-card h3 {margin:12px 0}
-.process-card p {font-size:13px;color:var(--muted)}
+.process-card h3 {
+  margin:12px 0;
+}
+
+.process-card p {
+  font-size:13px;
+  color:var(--muted);
+}
 
 /* PROJECTS */
 
-.projects {background:#0d0f14}
+.projects {
+  background:#0d0f14;
+}
 
 .projects-grid {
   display:grid;
@@ -434,13 +490,29 @@ header {
   place-items:center;
   font-family:'Playfair Display',serif;
   font-size:35px;
-  color:var(--gold);
+  color:var(--gold2);
   background:linear-gradient(135deg,#20212a,#101116);
 }
 
-.project-info {padding:22px}
-.project-info h3 {margin-bottom:8px}
-.project-info p {color:var(--muted);font-size:13px}
+.project-info {
+  padding:22px;
+}
+
+.project-info h3 {
+  margin-bottom:8px;
+}
+
+.project-info p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.project-disclaimer {
+  text-align:center;
+  color:#c3c5ce;
+  font-size:12px;
+  margin-top:22px;
+}
 
 /* PRICING */
 
@@ -463,7 +535,7 @@ header {
 }
 
 .price-card small {
-  color:var(--gold);
+  color:var(--gold2);
   letter-spacing:2px;
 }
 
@@ -484,15 +556,17 @@ header {
 }
 
 .price-card li {
-  color:#ccc;
+  color:#e0e0e0;
   font-size:13px;
   padding:9px 0;
-  border-bottom:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.1);
 }
 
 /* CONTACT */
 
-.contact {background:#0d0f14}
+.contact {
+  background:#0d0f14;
+}
 
 .contact-grid {
   display:grid;
@@ -519,12 +593,16 @@ header {
 }
 
 .contact-item span {
-  color:var(--gold);
+  color:var(--gold2);
   font-size:11px;
   letter-spacing:2px;
 }
 
-.contact-item p {margin:5px 0 0;color:#eee;font-size:14px}
+.contact-item p {
+  margin:5px 0 0;
+  color:#eeeeee;
+  font-size:14px;
+}
 
 .contact-form {
   background:var(--surface);
@@ -533,7 +611,9 @@ header {
   border-radius:7px;
 }
 
-.contact-form h3 {margin-bottom:22px}
+.contact-form h3 {
+  margin-bottom:22px;
+}
 
 .form-row {
   display:grid;
@@ -541,29 +621,47 @@ header {
   gap:15px;
 }
 
-.field {margin-bottom:17px}
+.field {
+  margin-bottom:17px;
+}
 
 .field label {
   display:block;
   font-size:12px;
   margin-bottom:7px;
-  color:#ddd;
+  color:#eeeeee;
 }
 
-.field input,.field select,.field textarea {
+.field input,
+.field select,
+.field textarea {
   width:100%;
+  min-height:46px;
   padding:13px;
-  border:1px solid #30313a;
+  border:1px solid #555866;
   background:#0b0c11;
-  color:white;
+  color:#ffffff;
   border-radius:4px;
   outline:none;
   font:inherit;
   font-size:14px;
 }
 
-.field input:focus,.field select:focus,.field textarea:focus {
-  border-color:var(--gold);
+.field input::placeholder,
+.field textarea::placeholder {
+  color:#bfc1ca;
+  opacity:1;
+}
+
+.field select option {
+  color:#ffffff;
+  background:#11131a;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color:var(--gold2);
 }
 
 .field textarea {
@@ -577,7 +675,9 @@ header {
   gap:12px;
 }
 
-.form-actions button {font-size:13px}
+.form-actions button {
+  font-size:13px;
+}
 
 /* CTA */
 
@@ -595,7 +695,10 @@ header {
   margin-bottom:15px;
 }
 
-.cta p {color:var(--muted);margin-bottom:25px}
+.cta p {
+  color:var(--muted);
+  margin-bottom:25px;
+}
 
 /* FOOTER */
 
@@ -618,21 +721,27 @@ footer {
   max-width:350px;
 }
 
-footer h4 {color:var(--gold);margin-bottom:17px}
-
-.footer-links a {
-  display:block;
-  color:var(--muted);
-  font-size:13px;
-  margin:10px 0;
+footer h4 {
+  color:var(--gold2);
+  margin-bottom:17px;
 }
 
-.footer-links a:hover {color:var(--gold)}
+.footer-links a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  color:#c3c5ce;
+  font-size:13px;
+}
+
+.footer-links a:hover {
+  color:var(--gold2);
+}
 
 .copyright {
   border-top:1px solid var(--border);
   padding-top:20px;
-  color:#777;
+  color:#c3c5ce;
   font-size:11px;
   display:flex;
   justify-content:space-between;
@@ -648,7 +757,7 @@ footer h4 {color:var(--gold);margin-bottom:17px}
   right:20px;
   z-index:999;
   background:#20c66b;
-  color:white;
+  color:#071b10;
   width:55px;
   height:55px;
   display:grid;
@@ -662,17 +771,37 @@ footer h4 {color:var(--gold);margin-bottom:17px}
 
 @media(max-width:900px) {
   .nav-links {
-    gap:13px;
+    gap:8px;
   }
-  .nav-links a {font-size:11px}
-  .about-grid {gap:30px}
-  .services-grid,.projects-grid {grid-template-columns:repeat(2,1fr)}
-  .process-grid {grid-template-columns:repeat(2,1fr)}
+
+  .nav-links a {
+    font-size:12px;
+    padding:8px;
+  }
+
+  .about-grid {
+    gap:30px;
+  }
+
+  .services-grid,
+  .projects-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .process-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
 }
 
 @media(max-width:700px) {
-  .navbar {min-height:70px}
-  .menu-btn {display:block}
+  .navbar {
+    min-height:70px;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
   .nav-links {
     position:absolute;
     top:70px;
@@ -682,74 +811,130 @@ footer h4 {color:var(--gold);margin-bottom:17px}
     flex-direction:column;
     align-items:stretch;
     background:#0d0f14;
-    padding:15px 5%;
+    padding:12px 5%;
     border-bottom:1px solid var(--border);
     gap:0;
   }
-  .nav-links.active {display:flex}
+
+  .nav-links.active {
+    display:flex;
+  }
+
   .nav-links a {
-    display:block;
-    padding:13px;
+    display:flex;
+    width:100%;
+    min-height:48px;
+    padding:12px;
     font-size:14px;
   }
-  .hero {min-height:570px}
-  .hero-content {padding:80px 0}
-  .hero:after {font-size:260px;top:20%}
-  .section {padding:75px 0}
-  .about-grid,.contact-grid {grid-template-columns:1fr}
-  .about-art {min-height:270px}
-  .about-emblem {width:130px;height:130px;font-size:75px}
-  .services-grid,.projects-grid,.pricing-grid {grid-template-columns:1fr}
-  .price-card.featured {transform:none}
-  .stats-grid {grid-template-columns:1fr}
-  .stat {border-right:0;border-bottom:1px solid var(--border)}
-  .stat:last-child {border:0}
-  .footer-grid {grid-template-columns:1fr;gap:25px}
-  .form-row {grid-template-columns:1fr}
+
+  .hero {
+    min-height:570px;
+  }
+
+  .hero-content {
+    padding:80px 0;
+  }
+
+  .hero:after {
+    font-size:260px;
+    top:20%;
+  }
+
+  .section {
+    padding:75px 0;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+  }
+
+  .about-art {
+    min-height:270px;
+  }
+
+  .about-emblem {
+    width:130px;
+    height:130px;
+    font-size:75px;
+  }
+
+  .services-grid,
+  .projects-grid,
+  .pricing-grid {
+    grid-template-columns:1fr;
+  }
+
+  .price-card.featured {
+    transform:none;
+  }
+
+  .stats-grid {
+    grid-template-columns:1fr;
+  }
+
+  .stat {
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+
+  .stat:last-child {
+    border:0;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .form-row {
+    grid-template-columns:1fr;
+  }
 }
 
 @media(max-width:400px) {
-  .logo-text strong {font-size:12px}
-  .logo-text span {font-size:8px}
-  .hero h1 {font-size:40px}
-  .hero-buttons .btn {width:100%}
-}
-  
-/* ACCESSIBILITY CONTRAST FIX */
+  .logo-text strong {
+    font-size:12px;
+  }
 
-body {
-  color: #ffffff;
-}
+  .logo-text span {
+    font-size:8px;
+  }
 
-p, small, label {
-  color: #d6d6d6;
-}
+  .hero h1 {
+    font-size:40px;
+  }
 
-footer,
-footer p,
-footer span {
-  color: #d6d6d6 !important;
+  .hero-buttons .btn {
+    width:100%;
+  }
 }
 
-.projects p,
-.projects small {
-  color: #d6d6d6 !important;
+/* ACCESSIBILITY FINAL OVERRIDES */
+
+html {
+  scroll-padding-top:85px;
 }
 
-a {
-  color: #ffd700;
+p {
+  text-wrap:pretty;
 }
 
-a:hover {
-  color: #ffffff;
-}
-
+a,
 button {
-  color: #111111;
-  background-color: #ffd700;
+  -webkit-tap-highlight-color:transparent;
 }
 
-  
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    transition:none !important;
+    animation:none !important;
+  }
+}
 </style>
 </head>
 
@@ -757,7 +942,7 @@ button {
 
 <header>
   <div class="container navbar">
-    <a href="#home" class="logo">
+    <a href="#home" class="logo" aria-label="Royal Digital Solutions Home">
       <div class="logo-symbol">R</div>
       <div class="logo-text">
         <strong>ROYAL DIGITAL</strong>
@@ -765,7 +950,10 @@ button {
       </div>
     </a>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navLinks">☰</button>
 
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
@@ -781,7 +969,6 @@ button {
 <main>
 
 <!-- HOME -->
-
 <section class="hero" id="home">
   <div class="container">
     <div class="hero-content">
@@ -806,26 +993,24 @@ button {
 </section>
 
 <!-- STATS -->
-
 <section class="stats">
   <div class="container stats-grid">
     <div class="stat">
-      <h3>Creative Design</h3>
+      <div class="stat-title">Creative Design</div>
       <p>Unique digital experiences</p>
     </div>
     <div class="stat">
-      <h3>Modern Technology</h3>
+      <div class="stat-title">Modern Technology</div>
       <p>Smart development solutions</p>
     </div>
     <div class="stat">
-      <h3>Client Focused</h3>
+      <div class="stat-title">Client Focused</div>
       <p>Solutions built around your goals</p>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-
 <section class="section" id="about">
   <div class="container about-grid">
 
@@ -835,6 +1020,7 @@ button {
 
     <div class="about-content">
       <div class="about-tag">ABOUT OUR COMPANY</div>
+
       <h2>Building Brands.<br><span class="gold">Creating Digital Excellence.</span></h2>
 
       <p>
@@ -855,7 +1041,6 @@ button {
 </section>
 
 <!-- SERVICES -->
-
 <section class="section services" id="services">
   <div class="container">
 
@@ -914,31 +1099,34 @@ button {
 </section>
 
 <!-- PROCESS -->
-
-<section class="section">
+<section class="section" id="process">
   <div class="container">
+
     <div class="section-heading">
       <small>HOW WE WORK</small>
       <h2>Our Working <span class="gold">Process</span></h2>
       <p>A simple and transparent process from idea to launch.</p>
     </div>
 
-    <div class="process-grid">
+       <div class="process-grid">
       <div class="process-card">
         <span>01</span>
         <h3>Discussion</h3>
         <p>We understand your business and project requirements.</p>
       </div>
+
       <div class="process-card">
         <span>02</span>
         <h3>Planning</h3>
         <p>We plan the design, features and development approach.</p>
       </div>
+
       <div class="process-card">
         <span>03</span>
         <h3>Development</h3>
         <p>We build and review your digital project.</p>
       </div>
+
       <div class="process-card">
         <span>04</span>
         <h3>Delivery</h3>
@@ -949,7 +1137,6 @@ button {
 </section>
 
 <!-- PROJECTS -->
-
 <section class="section projects" id="projects">
   <div class="container">
 
@@ -986,14 +1173,15 @@ button {
       </div>
 
     </div>
-    <p style="text-align:center;color:#777;font-size:12px;margin-top:22px">
+
+    <p class="project-disclaimer">
       These are illustrative project categories, not verified client projects.
     </p>
+
   </div>
 </section>
 
 <!-- PRICING -->
-
 <section class="section" id="pricing">
   <div class="container">
 
@@ -1021,7 +1209,7 @@ button {
       <div class="price-card featured">
         <small>02 / BUSINESS</small>
         <h3>Business Website</h3>
-<p>For businesses looking for a strong online presence.</p>
+        <p>For businesses looking for a strong online presence.</p>
         <ul>
           <li>✓ Custom website design</li>
           <li>✓ Multiple website pages</li>
@@ -1049,7 +1237,6 @@ button {
 </section>
 
 <!-- CONTACT -->
-
 <section class="section contact" id="contact">
   <div class="container">
 
@@ -1087,23 +1274,23 @@ button {
         <div class="form-row">
           <div class="field">
             <label for="name">Your Name *</label>
-            <input id="name" type="text" placeholder="Enter your name" required>
+            <input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
           </div>
 
           <div class="field">
             <label for="phone">Phone Number *</label>
-            <input id="phone" type="tel" placeholder="Enter phone number" required>
+            <input id="phone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" required>
           </div>
         </div>
 
         <div class="field">
           <label for="email">Email Address</label>
-          <input id="email" type="email" placeholder="Enter your email">
+          <input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email">
         </div>
 
         <div class="field">
           <label for="service">Select Service *</label>
-          <select id="service" required>
+          <select id="service" name="service" required>
             <option value="">Choose a service</option>
             <option>Website Design</option>
             <option>Website Development</option>
@@ -1117,7 +1304,7 @@ button {
 
         <div class="field">
           <label for="message">Project Details *</label>
-          <textarea id="message" placeholder="Tell us about your project..." required></textarea>
+          <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
         </div>
 
         <div class="form-actions">
@@ -1131,7 +1318,6 @@ button {
 </section>
 
 <!-- CTA -->
-
 <section class="cta">
   <div class="container">
     <h2>Your Vision. Our <span class="gold">Digital Expertise.</span></h2>
@@ -1143,7 +1329,6 @@ button {
 </main>
 
 <!-- FOOTER -->
-
 <footer>
   <div class="container">
 
@@ -1193,27 +1378,31 @@ button {
 </footer>
 
 <!-- FLOATING WHATSAPP -->
-
-<a href="#" class="whatsapp" id="whatsappFloat" aria-label="WhatsApp">☏</a>
+<a href="https://wa.me/919043567452"
+   class="whatsapp"
+   id="whatsappFloat"
+   aria-label="Chat with Royal Digital Solutions on WhatsApp">☏</a>
 
 <script>
-/* ===================================
-   ROYAL DIGITAL SOLUTIONS
-   CONTACT SETTINGS
-=================================== */
+/* ROYAL DIGITAL SOLUTIONS CONTACT SETTINGS */
 
-// Replace these with your real details.
 const WHATSAPP_NUMBER = "919043567452";
 const BUSINESS_EMAIL = "royalwebdesigner01@gmail.com";
 
-// Navigation menu
+/* MOBILE NAVIGATION */
+
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", function() {
   const isOpen = navLinks.classList.toggle("active");
+
   menuBtn.textContent = isOpen ? "✕" : "☰";
   menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
@@ -1221,29 +1410,17 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     navLinks.classList.remove("active");
     menuBtn.textContent = "☰";
     menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open navigation");
   });
 });
 
-// Current year
+/* CURRENT YEAR */
+
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-// Floating WhatsApp button
-document.getElementById("whatsappFloat").addEventListener("click", function(e) {
-  e.preventDefault();
+/* FORM MESSAGE */
 
-  if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
-    alert("Please add your WhatsApp number in the contact settings.");
-    return;
-  }
-
-  const url = "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent("Hello Royal Digital Solutions! I would like to know more about your services.");
-
-  window.open(url, "_blank");
-});
-
-// Read enquiry form
 function getFormMessage() {
   const name = document.getElementById("name").value.trim();
   const phone = document.getElementById("phone").value.trim();
@@ -1267,7 +1444,21 @@ Project Details:
 ${message}`;
 }
 
-// WhatsApp form submission
+/* FLOATING WHATSAPP */
+
+document.getElementById("whatsappFloat").addEventListener("click", function(e) {
+  e.preventDefault();
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(
+      "Hello Royal Digital Solutions! I would like to know more about your services."
+    );
+
+  window.open(url, "_blank", "noopener,noreferrer");
+});
+
+/* WHATSAPP FORM SUBMISSION */
+
 document.getElementById("contactForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
@@ -1276,18 +1467,14 @@ document.getElementById("contactForm").addEventListener("submit", function(e) {
   const msg = getFormMessage();
   if (!msg) return;
 
-  if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
-    alert("Please configure your WhatsApp number in the JavaScript contact settings.");
-    return;
-  }
-
   const url = "https://wa.me/" + WHATSAPP_NUMBER +
     "?text=" + encodeURIComponent(msg);
 
-  window.open(url, "_blank");
+  window.open(url, "_blank", "noopener,noreferrer");
 });
 
-// Email enquiry
+/* EMAIL ENQUIRY */
+
 document.getElementById("emailBtn").addEventListener("click", function() {
   const form = document.getElementById("contactForm");
 
@@ -1296,18 +1483,19 @@ document.getElementById("emailBtn").addEventListener("click", function() {
   const msg = getFormMessage();
   if (!msg) return;
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BUSINESS_EMAIL)) {
-    alert("Please configure your business email in the JavaScript contact settings.");
-    return;
-  }
+  const subject = encodeURIComponent(
+    "New Project Enquiry - Royal Digital Solutions"
+  );
 
-  const subject = encodeURIComponent("New Project Enquiry - Royal Digital Solutions");
   const body = encodeURIComponent(msg);
 
   window.location.href =
-    "mailto:" + BUSINESS_EMAIL + "?subject=" + subject + "&body=" + body;
+    "mailto:" + BUSINESS_EMAIL +
+    "?subject=" + subject +
+    "&body=" + body;
 });
 </script>
 
 </body>
 </html>
+
