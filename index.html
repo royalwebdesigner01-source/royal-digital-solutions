@@ -838,7 +838,7 @@ header{
 /* CTA */
 .cta{
   text-align:center;
-  background:
+background:
     radial-gradient(ellipse at center,rgba(214,179,106,.15),transparent 65%),
     linear-gradient(120deg,#11131b,#171820,#11131b);
   border-top:1px solid var(--line);
@@ -919,7 +919,7 @@ footer{padding:40px 0;background:#06070a}
   color:white;
   display:grid;
   place-items:center;
-  font-size:25px;
+font-size:25px;
   box-shadow:0 5px 25px rgba(0,0,0,.4);
   transition:.3s;
   animation:whatsappPulse 2.5s infinite;
@@ -1045,6 +1045,136 @@ footer{padding:40px 0;background:#06070a}
   }
   .reveal{opacity:1;transform:none}
 }
+  
+/* CLIENT LOGIN */
+.client-modal{
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(0,0,0,.82);
+  backdrop-filter:blur(12px);
+}
+.client-modal[hidden]{display:none!important}
+.client-panel{
+  width:100%;
+  max-width:470px;
+  max-height:90vh;
+  overflow-y:auto;
+  position:relative;
+  padding:32px 25px;
+  border:1px solid rgba(214,179,106,.4);
+  border-radius:12px;
+  background:linear-gradient(145deg,#191b25,#090a0f);
+  box-shadow:0 25px 80px rgba(0,0,0,.6);
+}
+.client-close{
+  position:absolute;
+  right:17px;
+  top:12px;
+  border:0;
+  background:none;
+  color:#d6b36a;
+  font-size:28px;
+  cursor:pointer;
+}
+.client-panel h2{
+  font:600 29px 'Playfair Display';
+  color:#f5dfa8;
+  margin-bottom:5px;
+}
+.client-subtitle{
+  color:#a4a5ae;
+  font-size:12px;
+  margin-bottom:23px;
+}
+.client-panel input{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  color:white;
+  background:#0b0d13;
+  border:1px solid #343640;
+  border-radius:5px;
+  font:13px 'DM Sans';
+}
+.client-panel input:focus{
+  outline:1px solid #d6b36a;
+  border-color:#d6b36a;
+}
+.client-action{
+  width:100%;
+  margin-top:12px;
+  border:0;
+}
+.client-google{
+  width:100%;
+  margin-top:10px;
+  background:#171923;
+  color:#fff;
+  border:1px solid rgba(214,179,106,.35);
+}
+.client-divider{
+  text-align:center;
+  color:#888;
+  font-size:11px;
+  margin:17px 0;
+}
+.client-links{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:17px;
+  flex-wrap:wrap;
+}
+.client-links button{
+  border:0;
+  background:none;
+  color:#e5c987;
+  font-size:11px;
+  cursor:pointer;
+}
+.client-message{
+  font-size:12px;
+  color:#f5dfa8;
+  margin-top:14px;
+  overflow-wrap:anywhere;
+}
+.client-dashboard{
+  margin-top:20px;
+}
+.client-project{
+  padding:17px;
+  margin:12px 0;
+  border:1px solid rgba(214,179,106,.25);
+  background:#10121a;
+  border-radius:7px;
+}
+.client-project h3{
+  color:#f5dfa8;
+  font-size:15px;
+  margin-bottom:7px;
+}
+.client-project p{
+  color:#b7b7bd;
+  font-size:12px;
+  margin:5px 0;
+}
+.client-status{
+  display:inline-block;
+  margin-top:8px;
+  padding:5px 10px;
+  border:1px solid rgba(214,179,106,.35);
+  border-radius:20px;
+  color:#f5dfa8;
+  font-size:10px;
+}
+@media(max-width:700px){
+  .client-panel{padding:30px 19px}
+}
 </style>
 </head>
 
@@ -1064,6 +1194,7 @@ footer{padding:40px 0;background:#06070a}
       <a href="#pricing">Packages</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <a href="#" class="btn btn-outline" id="clientLoginBtn">Client Login ↗</a>
       <a class="btn btn-primary nav-cta" href="#planner">Get Started ↗</a>
     </nav>
   </div>
@@ -1314,7 +1445,7 @@ footer{padding:40px 0;background:#06070a}
         <a href="#planner" class="btn btn-outline">Enquire Now</a>
       </div>
     </div>
-    <p class="portfolio-disclaimer">Domain, hosting, third-party services and additional features may involve separate costs.</p>
+        <p class="portfolio-disclaimer">Domain, hosting, third-party services and additional features may involve separate costs.</p>
   </div>
 </section>
 
@@ -1455,6 +1586,60 @@ footer{padding:40px 0;background:#06070a}
   </div>
 </footer>
 
+<!-- CLIENT LOGIN MODAL -->
+<div class="client-modal" id="clientModal" hidden>
+  <div class="client-panel">
+    <button class="client-close" id="clientClose" aria-label="Close">×</button>
+
+    <div id="clientAuthView">
+      <div class="eyebrow">ROYAL DIGITAL SOLUTIONS</div>
+      <h2>Client Portal</h2>
+      <p class="client-subtitle">Login to access your project dashboard.</p>
+
+      <form id="clientSignupForm">
+        <input type="text" id="signupName" placeholder="Your Full Name" autocomplete="name" required>
+        <input type="email" id="signupEmail" placeholder="Email Address" autocomplete="email" required>
+        <input type="password" id="signupPassword" placeholder="Create Password (minimum 6 characters)" autocomplete="new-password" minlength="6" required>
+        <button class="btn btn-primary client-action" type="submit">Create Client Account</button>
+      </form>
+
+      <div class="client-divider">ALREADY HAVE AN ACCOUNT?</div>
+
+      <form id="clientLoginForm">
+        <input type="email" id="loginEmail" placeholder="Email Address" autocomplete="email" required>
+        <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+        <button class="btn btn-primary client-action" type="submit">Login to Dashboard</button>
+      </form>
+
+      <button class="btn client-google" id="googleLoginBtn" type="button">
+        Continue with Google
+      </button>
+
+      <div class="client-links">
+        <button type="button" id="forgotPasswordBtn">Forgot Password?</button>
+      </div>
+    </div>
+
+    <div id="clientDashboardView" hidden>
+      <div class="eyebrow">YOUR ACCOUNT</div>
+      <h2>Welcome!</h2>
+      <p class="client-subtitle" id="clientWelcome"></p>
+
+      <div class="client-dashboard">
+        <h3 class="gold">Your Projects</h3>
+        <div id="clientProjects">
+          <p class="client-subtitle">Loading your projects...</p>
+        </div>
+      </div>
+
+      <button class="btn btn-outline client-action" id="clientLogoutBtn" type="button">
+        Logout
+      </button>
+    </div>
+
+    <p class="client-message" id="clientMessage" role="status" aria-live="polite"></p>
+  </div>
+</div>
 <a class="whatsapp-float" href="https://wa.me/919043567452" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">✆</a>
 
 <script>
@@ -1599,6 +1784,793 @@ function updateScrollProgress(){
 
 window.addEventListener("scroll",updateScrollProgress,{passive:true});
 updateScrollProgress();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  sendPasswordResetEmail,
+  onAuthStateChanged,
+  signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyCH6XYU6sfcHVv-AjL0_J2PON6_lsQIM38",
+  authDomain: "royal-digital-solutions.firebaseapp.com",
+  projectId: "royal-digital-solutions",
+  storageBucket: "royal-digital-solutions.firebasestorage.app",
+  messagingSenderId: "127180689210",
+  appId: "1:127180689210:web:5c746a050f68583bc78a03"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+/* ELEMENTS */
+const modal = document.getElementById("clientModal");
+const authView = document.getElementById("clientAuthView");
+const dashboardView = document.getElementById("clientDashboardView");
+const messageBox = document.getElementById("clientMessage");
+const projectsBox = document.getElementById("clientProjects");
+
+let currentUser = null;
+
+function showMessage(message){
+  messageBox.textContent = message;
+}
+
+function openModal(){
+  modal.hidden = false;
+  showMessage("");
+
+  if(currentUser){
+    showDashboard(currentUser);
+  }else{
+    authView.hidden = false;
+    dashboardView.hidden = true;
+  }
+}
+
+function closeModal(){
+  modal.hidden = true;
+}
+
+document.getElementById("clientLoginBtn").addEventListener("click",function(event){
+  event.preventDefault();
+  openModal();
+});
+
+document.getElementById("clientClose").addEventListener("click",closeModal);
+
+modal.addEventListener("click",function(event){
+  if(event.target === modal) closeModal();
+});
+
+/* SAVE CLIENT PROFILE */
+async function saveClientProfile(user, name = ""){
+  const profileRef = doc(db,"clients",user.uid);
+  const profileSnap = await getDoc(profileRef);
+
+  const profileData = {
+    email: user.email || "",
+    displayName: name || user.displayName || "",
+    updatedAt: serverTimestamp()
+  };
+
+  if(!profileSnap.exists()){
+    profileData.createdAt = serverTimestamp();
+  }
+
+  await setDoc(profileRef,profileData,{merge:true});
+}
+
+/* SIGN UP */
+document.getElementById("clientSignupForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  if(!name){
+    showMessage("Please enter your name.");
+    return;
+  }
+
+  try{
+    showMessage("Creating your account...");
+
+    const result = await createUserWithEmailAndPassword(auth,email,password);
+
+    await updateProfile(result.user,{displayName:name});
+    await saveClientProfile(result.user,name);
+
+    showMessage("Account created successfully!");
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* EMAIL LOGIN */
+document.getElementById("clientLoginForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try{
+    showMessage("Logging in...");
+
+    const result = await signInWithEmailAndPassword(auth,email,password);
+
+    await saveClientProfile(result.user);
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* GOOGLE LOGIN */
+document.getElementById("googleLoginBtn").addEventListener("click",async function(){
+  try{
+    showMessage("Connecting to Google...");
+
+    const result = await signInWithPopup(auth,googleProvider);
+
+    await saveClientProfile(result.user);
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* FORGOT PASSWORD */
+document.getElementById("forgotPasswordBtn").addEventListener("click",async function(){
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if(!email){
+    showMessage("Enter your email in the login email field first.");
+    return;
+  }
+
+  try{
+    await sendPasswordResetEmail(auth,email);
+    showMessage("Password reset email sent. Please check your inbox.");
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* CLIENT DASHBOARD */
+async function showDashboard(user){
+  authView.hidden = true;
+  dashboardView.hidden = false;
+document.getElementById("clientWelcome").textContent =
+    (user.displayName || "Client") + " · " + (user.email || "");
+
+  projectsBox.textContent = "Loading your projects...";
+  showMessage("");
+
+  try{
+    const projectsQuery = query(
+      collection(db,"projects"),
+      where("clientUid","==",user.uid)
+    );
+
+    const snapshot = await getDocs(projectsQuery);
+
+    projectsBox.replaceChildren();
+
+    if(snapshot.empty){
+      const emptyText = document.createElement("p");
+      emptyText.className = "client-subtitle";
+      emptyText.textContent = "No projects have been assigned to your account yet. Please contact us for updates.";
+      projectsBox.appendChild(emptyText);
+      return;
+    }
+
+    snapshot.forEach(function(projectDoc){
+      const project = projectDoc.data();
+
+      const card = document.createElement("div");
+      card.className = "client-project";
+
+      const title = document.createElement("h3");
+      title.textContent = project.title || "Website Project";
+
+      const description = document.createElement("p");
+      description.textContent = project.description || "No additional details available.";
+
+      const status = document.createElement("span");
+      status.className = "client-status";
+      status.textContent = "Status: " + (project.status || "Pending");
+
+      card.appendChild(title);
+      card.appendChild(description);
+      card.appendChild(status);
+
+      if(project.updatedAt && project.updatedAt.toDate){
+        const updated = document.createElement("p");
+        updated.textContent = "Last updated: " + project.updatedAt.toDate().toLocaleDateString("en-IN");
+        card.appendChild(updated);
+      }
+
+      projectsBox.appendChild(card);
+    });
+
+  }catch(error){
+    projectsBox.textContent = "Unable to load projects. Please try again later.";
+    console.error("Project loading error:",error);
+  }
+}
+
+/* LOGOUT */
+document.getElementById("clientLogoutBtn").addEventListener("click",async function(){
+  try{
+    await signOut(auth);
+    authView.hidden = false;
+    dashboardView.hidden = true;
+    showMessage("You have logged out successfully.");
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* AUTH STATE */
+onAuthStateChanged(auth,function(user){
+  currentUser = user;
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  sendPasswordResetEmail,
+  onAuthStateChanged,
+  signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyCH6XYU6sfcHVv-AjL0_J2PON6_lsQIM38",
+  authDomain: "royal-digital-solutions.firebaseapp.com",
+  projectId: "royal-digital-solutions",
+  storageBucket: "royal-digital-solutions.firebasestorage.app",
+  messagingSenderId: "127180689210",
+  appId: "1:127180689210:web:5c746a050f68583bc78a03"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+/* ELEMENTS */
+const modal = document.getElementById("clientModal");
+const authView = document.getElementById("clientAuthView");
+const dashboardView = document.getElementById("clientDashboardView");
+const messageBox = document.getElementById("clientMessage");
+const projectsBox = document.getElementById("clientProjects");
+
+let currentUser = null;
+
+function showMessage(message){
+  messageBox.textContent = message;
+}
+
+function openModal(){
+  modal.hidden = false;
+  showMessage("");
+
+  if(currentUser){
+    showDashboard(currentUser);
+  }else{
+    authView.hidden = false;
+    dashboardView.hidden = true;
+  }
+}
+
+function closeModal(){
+  modal.hidden = true;
+}
+
+document.getElementById("clientLoginBtn").addEventListener("click",function(event){
+  event.preventDefault();
+  openModal();
+});
+
+document.getElementById("clientClose").addEventListener("click",closeModal);
+
+modal.addEventListener("click",function(event){
+  if(event.target === modal) closeModal();
+});
+
+/* SAVE CLIENT PROFILE */
+async function saveClientProfile(user, name = ""){
+  const profileRef = doc(db,"clients",user.uid);
+  const profileSnap = await getDoc(profileRef);
+
+  const profileData = {
+    email: user.email || "",
+    displayName: name || user.displayName || "",
+    updatedAt: serverTimestamp()
+  };
+
+  if(!profileSnap.exists()){
+    profileData.createdAt = serverTimestamp();
+  }
+
+  await setDoc(profileRef,profileData,{merge:true});
+}
+/* SIGN UP */
+document.getElementById("clientSignupForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  if(!name){
+    showMessage("Please enter your name.");
+    return;
+  }
+
+  try{
+    showMessage("Creating your account...");
+
+    const result = await createUserWithEmailAndPassword(auth,email,password);
+
+    await updateProfile(result.user,{displayName:name});
+    await saveClientProfile(result.user,name);
+
+    showMessage("Account created successfully!");
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* EMAIL LOGIN */
+document.getElementById("clientLoginForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try{
+    showMessage("Logging in...");
+
+    const result = await signInWithEmailAndPassword(auth,email,password);
+
+    await saveClientProfile(result.user);
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* GOOGLE LOGIN */
+document.getElementById("googleLoginBtn").addEventListener("click",async function(){
+  try{
+    showMessage("Connecting to Google...");
+
+    const result = await signInWithPopup(auth,googleProvider);
+
+    await saveClientProfile(result.user);
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* FORGOT PASSWORD */
+document.getElementById("forgotPasswordBtn").addEventListener("click",async function(){
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if(!email){
+    showMessage("Enter your email in the login email field first.");
+    return;
+  }
+
+  try{
+    await sendPasswordResetEmail(auth,email);
+    showMessage("Password reset email sent. Please check your inbox.");
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* CLIENT DASHBOARD */
+async function showDashboard(user){
+  authView.hidden = true;
+  dashboardView.hidden = false;
+
+  document.getElementById("clientWelcome").textContent =
+    (user.displayName || "Client") + " · " + (user.email || "");
+
+  projectsBox.textContent = "Loading your projects...";
+  showMessage("");
+
+  try{
+    const projectsQuery = query(
+      collection(db,"projects"),
+      where("clientUid","==",user.uid)
+    );
+
+    const snapshot = await getDocs(projectsQuery);
+
+    projectsBox.replaceChildren();
+
+    if(snapshot.empty){
+      const emptyText = document.createElement("p");
+      emptyText.className = "client-subtitle";
+      emptyText.textContent = "No projects have been assigned to your account yet. Please contact us for updates.";
+      projectsBox.appendChild(emptyText);
+      return;
+    }
+
+    snapshot.forEach(function(projectDoc){
+      const project = projectDoc.data();
+
+      const card = document.createElement("div");
+      card.className = "client-project";
+
+      const title = document.createElement("h3");
+      title.textContent = project.title || "Website Project";
+
+      const description = document.createElement("p");
+      description.textContent = project.description || "No additional details available.";
+
+      const status = document.createElement("span");
+      status.className = "client-status";
+      status.textContent = "Status: " + (project.status || "Pending");
+
+      card.appendChild(title);
+      card.appendChild(description);
+      card.appendChild(status);
+
+      if(project.updatedAt && project.updatedAt.toDate){
+        const updated = document.createElement("p");
+        updated.textContent = "Last updated: " + project.updatedAt.toDate().toLocaleDateString("en-IN");
+        card.appendChild(updated);
+      }
+
+      projectsBox.appendChild(card);
+    });
+
+  }catch(error){
+    projectsBox.textContent = "Unable to load projects. Please try again later.";
+    console.error("Project loading error:",error);
+  }
+}
+
+/* LOGOUT */
+document.getElementById("clientLogoutBtn").addEventListener("click",async function(){
+  try{
+    await signOut(auth);
+    authView.hidden = false;
+    dashboardView.hidden = true;
+    showMessage("You have logged out successfully.");
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* AUTH STATE */
+onAuthStateChanged(auth,function(user){
+  currentUser = user;
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  sendPasswordResetEmail,
+  onAuthStateChanged,
+  signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyCH6XYU6sfcHVv-AjL0_J2PON6_lsQIM38",
+  authDomain: "royal-digital-solutions.firebaseapp.com",
+  projectId: "royal-digital-solutions",
+  storageBucket: "royal-digital-solutions.firebasestorage.app",
+  messagingSenderId: "127180689210",
+  appId: "1:127180689210:web:5c746a050f68583bc78a03"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+/* ELEMENTS */
+const modal = document.getElementById("clientModal");
+const authView = document.getElementById("clientAuthView");
+const dashboardView = document.getElementById("clientDashboardView");
+const messageBox = document.getElementById("clientMessage");
+const projectsBox = document.getElementById("clientProjects");
+
+let currentUser = null;
+
+function showMessage(message){
+  messageBox.textContent = message;
+}
+
+function openModal(){
+  modal.hidden = false;
+  showMessage("");
+
+  if(currentUser){
+    showDashboard(currentUser);
+  }else{
+    authView.hidden = false;
+    dashboardView.hidden = true;
+  }
+}
+
+function closeModal(){
+  modal.hidden = true;
+}
+
+document.getElementById("clientLoginBtn").addEventListener("click",function(event){
+  event.preventDefault();
+  openModal();
+});
+
+document.getElementById("clientClose").addEventListener("click",closeModal);
+
+modal.addEventListener("click",function(event){
+  if(event.target === modal) closeModal();
+});
+
+/* SAVE CLIENT PROFILE */
+async function saveClientProfile(user, name = ""){
+  const profileRef = doc(db,"clients",user.uid);
+  const profileSnap = await getDoc(profileRef);
+
+  const profileData = {
+    email: user.email || "",
+    displayName: name || user.displayName || "",
+    updatedAt: serverTimestamp()
+  };
+
+  if(!profileSnap.exists()){
+    profileData.createdAt = serverTimestamp();
+  }
+
+  await setDoc(profileRef,profileData,{merge:true});
+}
+
+/* SIGN UP */
+document.getElementById("clientSignupForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  if(!name){
+    showMessage("Please enter your name.");
+    return;
+  }
+
+  try{
+    showMessage("Creating your account...");
+
+    const result = await createUserWithEmailAndPassword(auth,email,password);
+
+    await updateProfile(result.user,{displayName:name});
+    await saveClientProfile(result.user,name);
+
+    showMessage("Account created successfully!");
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* EMAIL LOGIN */
+document.getElementById("clientLoginForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try{
+    showMessage("Logging in...");
+
+    const result = await signInWithEmailAndPassword(auth,email,password);
+
+    await saveClientProfile(result.user);
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* GOOGLE LOGIN */
+document.getElementById("googleLoginBtn").addEventListener("click",async function(){
+  try{
+    showMessage("Connecting to Google...");
+
+    const result = await signInWithPopup(auth,googleProvider);
+
+    await saveClientProfile(result.user);
+    showDashboard(result.user);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* FORGOT PASSWORD */
+document.getElementById("forgotPasswordBtn").addEventListener("click",async function(){
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if(!email){
+    showMessage("Enter your email in the login email field first.");
+    return;
+  }
+
+  try{
+    await sendPasswordResetEmail(auth,email);
+    showMessage("Password reset email sent. Please check your inbox.");
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* CLIENT DASHBOARD */
+async function showDashboard(user){
+  authView.hidden = true;
+  dashboardView.hidden = false;
+
+  document.getElementById("clientWelcome").textContent =
+    (user.displayName || "Client") + " · " + (user.email || "");
+
+  projectsBox.textContent = "Loading your projects...";
+  showMessage("");
+
+  try{
+    const projectsQuery = query(
+      collection(db,"projects"),
+      where("clientUid","==",user.uid)
+    );
+
+    const snapshot = await getDocs(projectsQuery);
+
+    projectsBox.replaceChildren();
+
+    if(snapshot.empty){
+      const emptyText = document.createElement("p");
+      emptyText.className = "client-subtitle";
+      emptyText.textContent = "No projects have been assigned to your account yet. Please contact us for updates.";
+      projectsBox.appendChild(emptyText);
+      return;
+    }
+
+    snapshot.forEach(function(projectDoc){
+      const project = projectDoc.data();
+
+      const card = document.createElement("div");
+      card.className = "client-project";
+
+      const title = document.createElement("h3");
+      title.textContent = project.title || "Website Project";
+
+      const description = document.createElement("p");
+      description.textContent = project.description || "No additional details available.";
+
+      const status = document.createElement("span");
+      status.className = "client-status";
+      status.textContent = "Status: " + (project.status || "Pending");
+
+      card.appendChild(title);
+      card.appendChild(description);
+      card.appendChild(status);
+
+      if(project.updatedAt && project.updatedAt.toDate){
+        const updated = document.createElement("p");
+        updated.textContent = "Last updated: " + project.updatedAt.toDate().toLocaleDateString("en-IN");
+        card.appendChild(updated);
+      }
+
+      projectsBox.appendChild(card);
+    });
+
+  }catch(error){
+    projectsBox.textContent = "Unable to load projects. Please try again later.";
+    console.error("Project loading error:",error);
+  }
+}
+
+/* LOGOUT */
+document.getElementById("clientLogoutBtn").addEventListener("click",async function(){
+  try{
+    await signOut(auth);
+    authView.hidden = false;
+    dashboardView.hidden = true;
+    showMessage("You have logged out successfully.");
+  }catch(error){
+    showMessage(error.message);
+  }
+});
+
+/* AUTH STATE */
+onAuthStateChanged(auth,function(user){
+  currentUser = user;
+});
 </script>
 
 </body>
