@@ -1635,7 +1635,39 @@ font-size:25px;
         <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
         <button class="btn btn-primary client-action" type="submit">Login to Dashboard</button>
       </form>
+<div class="client-divider">OR LOGIN WITH MOBILE OTP</div>
 
+<form id="phoneOtpForm">
+  <input
+    type="tel"
+    id="phoneNumber"
+    placeholder="Mobile Number (10 digits)"
+    maxlength="10"
+    inputmode="numeric"
+    autocomplete="tel-national"
+  >
+
+  <button class="btn btn-primary client-action" id="sendOtpBtn" type="submit">
+    Send OTP
+  </button>
+
+  <div id="otpVerificationArea" hidden>
+    <input
+      type="text"
+      id="phoneOtp"
+      placeholder="Enter 6-digit OTP"
+      maxlength="6"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+    >
+
+    <button class="btn btn-primary client-action" id="verifyOtpBtn" type="button">
+      Verify OTP & Login
+    </button>
+  </div>
+</form>
+
+<div id="recaptcha-container"></div>
       <button class="btn client-google" id="googleLoginBtn" type="button">
         Continue with Google
       </button>
