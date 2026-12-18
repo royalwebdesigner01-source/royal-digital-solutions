@@ -1855,7 +1855,9 @@ import {
   sendPasswordResetEmail,
   onAuthStateChanged,
   signOut,
-  updateProfile
+  updateProfile,
+  RecaptchaVerifier,
+  signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
@@ -1884,6 +1886,106 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
+
+/* MOBILE OTP LOGIN */
+
+let recaptchaVerifier = null;
+let confirmationResult = null;
+
+const phoneOtpForm = document.getElementById("phoneOtpForm");
+const otpArea = document.getElementById("otpVerificationArea");
+const phoneInput = document.getElementById("phoneNumber");
+const otpInput = document.getElementById("phoneOtp");
+
+function setupRecaptcha(){
+  if(recaptchaVerifier) return recaptchaVerifier;
+
+  recaptchaVerifier = new RecaptchaVerifier(
+    auth,
+    "recaptcha-container",
+    {
+      size: "invisible"
+    }
+  );
+
+  return recaptchaVerifier;
+}
+
+phoneOtpForm.addEventListener("submit", async function(event){
+  event.preventDefault();
+
+  const mobile = phoneInput.value.trim();
+
+  if(!/^[6-9]\d{9}$/.test(mobile)){
+    showMessage("Enter a valid 10-digit Indian mobile number.");
+    return;
+  }
+
+  try{
+    showMessage("Preparing OTP verification...");
+
+    const verifier = setupRecaptcha();
+
+    const phoneNumber = "+91" + mobile;
+
+    confirmationResult = await signInWithPhoneNumber(
+      auth,
+      phoneNumber,
+      verifier
+    );
+
+    otpArea.hidden = false;
+    showMessage("OTP sent successfully. Please check your SMS.");
+
+  }catch(error){
+    console.error("OTP Error:", error);
+
+    showMessage(
+      "OTP sending failed: " + error.message
+    );
+
+    if(recaptchaVerifier){
+      try{
+        recaptchaVerifier.clear();
+      }catch(e){}
+
+      recaptchaVerifier = null;
+    }
+  }
+});
+
+/* VERIFY OTP */
+
+document.getElementById("verifyOtpBtn").addEventListener("click", async function(){
+
+  const otp = otpInput.value.trim();
+
+  if(!confirmationResult){
+    showMessage("Please request OTP first.");
+    return;
+  }
+
+  if(!/^\d{6}$/.test(otp)){
+    showMessage("Enter the valid 6-digit OTP.");
+    return;
+  }
+
+  try{
+    showMessage("Verifying OTP...");
+
+    const result = await confirmationResult.confirm(otp);
+
+    await saveClientProfile(result.user);
+
+    showDashboard(result.user);
+
+    showMessage("Mobile number verified successfully!");
+
+  }catch(error){
+    console.error("OTP Verification Error:", error);
+    showMessage("OTP verification failed: " + error.message);
+  }
+});
 
 /* ELEMENTS */
 const modal = document.getElementById("clientModal");
