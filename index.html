@@ -985,7 +985,6 @@ font-size:25px;
   }
   .nav-links .nav-cta{margin-top:12px;text-align:center}
   .hero{
-    min-height:780px;
     align-items:flex-start;
   }
   .hero-content{
@@ -1149,7 +1148,6 @@ font-size:25px;
   border-radius:18px;
   box-shadow:0 15px 40px rgba(0,0,0,.35);
 }
-
 .client-project{
   padding:20px;
   margin:14px 0;
@@ -1198,6 +1196,19 @@ font-size:25px;
 }
 
 .client-progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,#b58a3c,#f3d58b);
+  border-radius:20px;
+  transition:width .6s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header>
   <div class="container navbar">
     <a href="#home" class="logo">ROYAL <span>DIGITAL SOLUTIONS</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
@@ -1313,6 +1324,80 @@ font-size:25px;
       </ul>
       <a href="#contact" class="btn btn-outline">Talk About Your Project ↗</a>
     </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">WHAT WE DO</div>
+      <h2>Our <span class="gold">Services</span></h2>
+      <p>Digital solutions designed to support your business goals and online presence.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="card-icon">◈</div><h3>Website Design</h3><p>Attractive, modern and user-friendly website designs for businesses and individuals.</p></div>
+      <div class="card reveal delay-1"><div class="card-icon">⌘</div><h3>Website Development</h3><p>Responsive websites built with suitable technologies and project requirements.</p></div>
+      <div class="card reveal delay-2"><div class="card-icon">▣</div><h3>Business Websites</h3><p>Professional websites to present your business, services and contact information.</p></div>
+      <div class="card reveal"><div class="card-icon">↗</div><h3>Landing Pages</h3><p>Focused landing pages for products, services, campaigns and promotions.</p></div>
+      <div class="card reveal delay-1"><div class="card-icon">◎</div><h3>Android App Development</h3><p>Android application solutions based on project scope and technical feasibility.</p></div>
+      <div class="card reveal delay-2"><div class="card-icon">⚙</div><h3>Website Maintenance</h3><p>Website updates, content changes and maintenance support as agreed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section why-section" id="why">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">THE ROYAL DIFFERENCE</div>
+      <h2>Why Choose <span class="gold">Us?</span></h2>
+      <p>Our focus is on understanding your requirements and delivering a suitable digital solution.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="number">01</div><h3>Modern Approach</h3><p>Clean layouts and contemporary design principles.</p></div>
+      <div class="why-card reveal delay-1"><div class="number">02</div><h3>Mobile Friendly</h3><p>Layouts designed to work across mobile, tablet and desktop screens.</p></div>
+      <div class="why-card reveal delay-2"><div class="number">03</div><h3>Custom Requirements</h3><p>Project features and design planned around your needs.</p></div>
+      <div class="why-card reveal delay-3"><div class="number">04</div><h3>Direct Communication</h3><p>Discuss your requirements directly and clearly with us.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">HOW WE WORK</div>
+      <h2>Our Working <span class="gold">Process</span></h2>
+      <p>A simple and clear approach from the first discussion to project delivery.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card reveal"><span>01</span><h3>Discussion</h3><p>Understand your business, goals and requirements.</p></div>
+      <div class="process-card reveal delay-1"><span>02</span><h3>Planning</h3><p>Plan the website structure, features and design direction.</p></div>
+      <div class="process-card reveal delay-2"><span>03</span><h3>Development</h3><p>Build and review the project based on the agreed scope.</p></div>
+      <div class="process-card reveal delay-3"><span>04</span><h3>Delivery</h3><p>Complete the agreed checks and hand over the project.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">OUR WORK SHOWCASE</div>
+      <h2>Portfolio <span class="gold">Concepts</span></h2>
+      <p>Explore the types of digital projects we aim to create.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-preview"><strong>Business</strong><span>WEBSITE CONCEPT</span></div>
+        <div class="portfolio-info"><h3>Business Website</h3><p>A professional online presence for local businesses and service providers.</p></div>
+      </div>
+      <div class="portfolio-card reveal delay-1">
+        <div class="portfolio-preview"><strong>Restaurant</strong><span>WEBSITE CONCEPT</span></div>
+        <div class="portfolio-info"><h3>Restaurant Website</h3><p>A digital menu and business information experience for restaurants.</p></div>
+      </div>
+      <div class="portfolio-card reveal delay-2">
         <div class="portfolio-preview"><strong>Creative</strong><span>LANDING PAGE CONCEPT</span></div>
         <div class="portfolio-info"><h3>Landing Page</h3><p>A focused page designed to introduce a product, service or campaign.</p></div>
       </div>
@@ -1554,32 +1639,7 @@ font-size:25px;
       <button class="btn client-google" id="googleLoginBtn" type="button">
         Continue with Google
       </button>
-<button class="btn btn-outline client-action" id="showPhoneLogin" type="button">
-  Login with Mobile OTP
-</button>
 
-<div class="otp-entry" id="phoneOtpView" hidden>
-  <div class="eyebrow">SECURE MOBILE ACCESS</div>
-  <h3>Mobile OTP Login</h3>
-  <p>Enter your Indian mobile number to receive a verification code.</p>
-
-  <div id="phoneStep">
-    <input type="tel" id="phoneNumber" placeholder="+91 98765 43210" maxlength="13" autocomplete="tel">
-    <button class="btn btn-primary" id="sendOtpBtn" type="button">Send OTP</button>
-  </div>
-
-  <div id="otpStep" hidden>
-    <div class="otp-animation"></div>
-    <p>Enter the 6-digit verification code sent to your mobile.</p>
-    <input type="text" id="otpCode" class="otp-digits" placeholder="••••••" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
-    <button class="btn otp-verify-btn" id="verifyOtpBtn" type="button">Verify OTP</button>
-    <button class="otp-resend" id="resendOtpBtn" type="button">Resend OTP</button>
-  </div>
-
-  <button class="otp-back" id="backToLogin" type="button">← Back to Email / Google Login</button>
-</div>
-
-<div id="recaptcha-container"></div>
       <div class="client-links">
         <button type="button" id="forgotPasswordBtn">Forgot Password?</button>
       </div>
@@ -1764,8 +1824,6 @@ import {
   onAuthStateChanged,
   signOut,
   updateProfile
-  RecaptchaVerifier,
-  signInWithPhoneNumber,
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
@@ -1803,7 +1861,7 @@ const messageBox = document.getElementById("clientMessage");
 const projectsBox = document.getElementById("clientProjects");
 
 let currentUser = null;
-  
+
 function showMessage(message){
   messageBox.textContent = message;
 }
