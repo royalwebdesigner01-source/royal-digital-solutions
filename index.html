@@ -2017,11 +2017,27 @@ async function showDashboard(user){
       const status = document.createElement("span");
       status.className = "client-status";
       status.textContent = "Status: " + (project.status || "Pending");
+const progress = document.createElement("div");
+progress.className = "client-progress";
+
+const progressLabel = document.createElement("p");
+progressLabel.textContent = "Project Progress";
+
+const progressTrack = document.createElement("div");
+progressTrack.className = "client-progress-track";
+
+const progressFill = document.createElement("div");
+progressFill.className = "client-progress-fill";
+progressFill.style.width = (project.progress || 0) + "%";
+
+progressTrack.appendChild(progressFill);
+progress.appendChild(progressLabel);
+progress.appendChild(progressTrack);
 
       card.appendChild(title);
       card.appendChild(description);
       card.appendChild(status);
-
+card.appendChild(progress);
       if(project.updatedAt && project.updatedAt.toDate){
         const updated = document.createElement("p");
         updated.textContent = "Last updated: " + project.updatedAt.toDate().toLocaleDateString("en-IN");
