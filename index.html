@@ -1843,197 +1843,79 @@ window.addEventListener("scroll",updateScrollProgress,{passive:true});
 updateScrollProgress();
 </script>
 
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+let firebaseReadyPromise = null;
+let auth = null;
+let db = null;
+let currentUser = null;
 
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  sendPasswordResetEmail,
-  onAuthStateChanged,
-  signOut,
-  updateProfile,
-  RecaptchaVerifier,
-  signInWithPhoneNumber
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  collection,
-  query,
-  where,
-  getDocs,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-
-/* FIREBASE CONFIG */
-const firebaseConfig = {
-  apiKey: "AIzaSyCH6XYU6sfcHVv-AjL0_J2PON6_lsQIM38",
-  authDomain: "royal-digital-solutions.firebaseapp.com",
-  projectId: "royal-digital-solutions",
-  storageBucket: "royal-digital-solutions.firebasestorage.app",
-  messagingSenderId: "127180689210",
-  appId: "1:127180689210:web:5c746a050f68583bc78a03"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
-
-/* MOBILE OTP LOGIN */
-
-let recaptchaVerifier = null;
-let confirmationResult = null;
-
-const phoneOtpForm = document.getElementById("phoneOtpForm");
-const otpArea = document.getElementById("otpVerificationArea");
-const phoneInput = document.getElementById("phoneNumber");
-const otpInput = document.getElementById("phoneOtp");
-
-function setupRecaptcha(){
-  if(recaptchaVerifier) return recaptchaVerifier;
-
-  recaptchaVerifier = new RecaptchaVerifier(
-    auth,
-    "recaptcha-container",
-    {
-      size: "invisible"
-    }
-  );
-
-  return recaptchaVerifier;
-}
-
-phoneOtpForm.addEventListener("submit", async function(event){
-  event.preventDefault();
-
-  const mobile = phoneInput.value.trim();
-
-  if(!/^[6-9]\d{9}$/.test(mobile)){
-    showMessage("Enter a valid 10-digit Indian mobile number.");
-    return;
-  }
-
-  try{
-    showMessage("Preparing OTP verification...");
-
-    const verifier = setupRecaptcha();
-
-    const phoneNumber = "+91" + mobile;
-
-    confirmationResult = await signInWithPhoneNumber(
-      auth,
-      phoneNumber,
-      verifier
-    );
-
-    otpArea.hidden = false;
-    showMessage("OTP sent successfully. Please check your SMS.");
-
-  }catch(error){
-    console.error("OTP Error:", error);
-
-    showMessage(
-      "OTP sending failed: " + error.message
-    );
-
-    if(recaptchaVerifier){
-      try{
-        recaptchaVerifier.clear();
-      }catch(e){}
-
-      recaptchaVerifier = null;
-    }
-  }
-});
-
-/* VERIFY OTP */
-
-document.getElementById("verifyOtpBtn").addEventListener("click", async function(){
-
-  const otp = otpInput.value.trim();
-
-  if(!confirmationResult){
-    showMessage("Please request OTP first.");
-    return;
-  }
-
-  if(!/^\d{6}$/.test(otp)){
-    showMessage("Enter the valid 6-digit OTP.");
-    return;
-  }
-
-  try{
-    showMessage("Verifying OTP...");
-
-    const result = await confirmationResult.confirm(otp);
-
-    await saveClientProfile(result.user);
-
-    showDashboard(result.user);
-
-    showMessage("Mobile number verified successfully!");
-
-  }catch(error){
-    console.error("OTP Verification Error:", error);
-    showMessage("OTP verification failed: " + error.message);
-  }
-});
-
-/* ELEMENTS */
 const modal = document.getElementById("clientModal");
 const authView = document.getElementById("clientAuthView");
 const dashboardView = document.getElementById("clientDashboardView");
 const messageBox = document.getElementById("clientMessage");
 const projectsBox = document.getElementById("clientProjects");
 
-let currentUser = null;
-
 function showMessage(message){
   messageBox.textContent = message;
 }
 
-function openModal(){
-  modal.hidden = false;
-  showMessage("");
+async function loadFirebase(){
+  if(firebaseReadyPromise) return firebaseReadyPromise;
 
-  if(currentUser){
-    showDashboard(currentUser);
-  }else{
-    authView.hidden = false;
-    dashboardView.hidden = true;
+  firebaseReadyPromise = (async function(){
+    const [appModule, authModule, dbModule] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")
+    ]);
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCH6XYU6sfcHVv-AjL0_J2PON6_lsQIM38",
+      authDomain: "royal-digital-solutions.firebaseapp.com",
+      projectId: "royal-digital-solutions",
+      storageBucket: "royal-digital-solutions.firebasestorage.app",
+      messagingSenderId: "127180689210",
+      appId: "1:127180689210:web:5c746a050f68583bc78a03"
+    };
+
+    const app = appModule.initializeApp(firebaseConfig);
+    auth = authModule.getAuth(app);
+    db = dbModule.getFirestore(app);
+
+    window.RoyalFirebase = {
+      auth,
+      db,
+      authModule,
+      dbModule
+    };
+
+    authModule.onAuthStateChanged(auth, function(user){
+      currentUser = user;
+    });
+
+    setupAuthEvents(authModule, dbModule);
+
+    return true;
+  })();
+
+  try{
+    return await firebaseReadyPromise;
+  }catch(error){
+    firebaseReadyPromise = null;
+    throw error;
   }
 }
 
-function closeModal(){
-  modal.hidden = true;
-}
-
-document.getElementById("clientLoginBtn").addEventListener("click",function(event){
-  event.preventDefault();
-  openModal();
-});
-
-document.getElementById("clientClose").addEventListener("click",closeModal);
-
-modal.addEventListener("click",function(event){
-  if(event.target === modal) closeModal();
-});
-
-/* SAVE CLIENT PROFILE */
 async function saveClientProfile(user, name = ""){
-  const profileRef = doc(db,"clients",user.uid);
+  const {doc, getDoc, setDoc, serverTimestamp} = window.RoyalFirebase.dbModule;
+
+  const profileRef = doc(db, "clients", user.uid);
   const profileSnap = await getDoc(profileRef);
 
   const profileData = {
     email: user.email || "",
+    phoneNumber: user.phoneNumber || "",
     displayName: name || user.displayName || "",
     updatedAt: serverTimestamp()
   };
@@ -2042,115 +1924,36 @@ async function saveClientProfile(user, name = ""){
     profileData.createdAt = serverTimestamp();
   }
 
-  await setDoc(profileRef,profileData,{merge:true});
+  await setDoc(profileRef, profileData, {merge:true});
 }
 
-/* SIGN UP */
-document.getElementById("clientSignupForm").addEventListener("submit",async function(event){
-  event.preventDefault();
-
-  const name = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-
-  if(!name){
-    showMessage("Please enter your name.");
-    return;
-  }
-
-  try{
-    showMessage("Creating your account...");
-
-    const result = await createUserWithEmailAndPassword(auth,email,password);
-
-    await updateProfile(result.user,{displayName:name});
-    await saveClientProfile(result.user,name);
-
-    showMessage("Account created successfully!");
-    showDashboard(result.user);
-
-  }catch(error){
-    showMessage(error.message);
-  }
-});
-
-/* EMAIL LOGIN */
-document.getElementById("clientLoginForm").addEventListener("submit",async function(event){
-  event.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  try{
-    showMessage("Logging in...");
-
-    const result = await signInWithEmailAndPassword(auth,email,password);
-
-    await saveClientProfile(result.user);
-    showDashboard(result.user);
-
-  }catch(error){
-    showMessage(error.message);
-  }
-});
-
-/* GOOGLE LOGIN */
-document.getElementById("googleLoginBtn").addEventListener("click",async function(){
-  try{
-    showMessage("Connecting to Google...");
-
-    const result = await signInWithPopup(auth,googleProvider);
-
-    await saveClientProfile(result.user);
-    showDashboard(result.user);
-
-  }catch(error){
-    showMessage(error.message);
-  }
-});
-
-/* FORGOT PASSWORD */
-document.getElementById("forgotPasswordBtn").addEventListener("click",async function(){
-  const email = document.getElementById("loginEmail").value.trim();
-
-  if(!email){
-    showMessage("Enter your email in the login email field first.");
-    return;
-  }
-
-  try{
-    await sendPasswordResetEmail(auth,email);
-    showMessage("Password reset email sent. Please check your inbox.");
-  }catch(error){
-    showMessage(error.message);
-  }
-});
-
-/* CLIENT DASHBOARD */
 async function showDashboard(user){
   authView.hidden = true;
   dashboardView.hidden = false;
 
   document.getElementById("clientWelcome").textContent =
-    (user.displayName || "Client") + " · " + (user.email || "");
+    (user.displayName || "Client") + " · " +
+    (user.email || user.phoneNumber || "");
 
   projectsBox.textContent = "Loading your projects...";
-  showMessage("");
 
   try{
+    const {collection, query, where, getDocs} =
+      window.RoyalFirebase.dbModule;
+
     const projectsQuery = query(
-      collection(db,"projects"),
-      where("clientUid","==",user.uid)
+      collection(db, "projects"),
+      where("clientUid", "==", user.uid)
     );
 
     const snapshot = await getDocs(projectsQuery);
-
     projectsBox.replaceChildren();
 
     if(snapshot.empty){
       const emptyText = document.createElement("p");
       emptyText.className = "client-subtitle";
-      emptyText.textContent = "No projects have been assigned to your account yet. Please contact us for updates.";
+      emptyText.textContent =
+        "No projects have been assigned to your account yet. Please contact us for updates.";
       projectsBox.appendChild(emptyText);
       return;
     }
@@ -2165,35 +1968,42 @@ async function showDashboard(user){
       title.textContent = project.title || "Website Project";
 
       const description = document.createElement("p");
-      description.textContent = project.description || "No additional details available.";
+      description.textContent =
+        project.description || "No additional details available.";
 
       const status = document.createElement("span");
       status.className = "client-status";
       status.textContent = "Status: " + (project.status || "Pending");
-const progress = document.createElement("div");
-progress.className = "client-progress";
 
-const progressLabel = document.createElement("p");
-progressLabel.textContent = "Project Progress — " + (project.progress || 0) + "%";
+      const progressValue = Math.min(
+        100,
+        Math.max(0, Number(project.progress) || 0)
+      );
 
-const progressTrack = document.createElement("div");
-progressTrack.className = "client-progress-track";
+      const progress = document.createElement("div");
+      progress.className = "client-progress";
 
-const progressFill = document.createElement("div");
-progressFill.className = "client-progress-fill";
-progressFill.style.width = (project.progress || 0) + "%";
+      const progressLabel = document.createElement("p");
+      progressLabel.textContent = "Project Progress — " + progressValue + "%";
 
-progressTrack.appendChild(progressFill);
-progress.appendChild(progressLabel);
-progress.appendChild(progressTrack);
+      const track = document.createElement("div");
+      track.className = "client-progress-track";
 
-      card.appendChild(title);
-      card.appendChild(description);
-      card.appendChild(status);
-card.appendChild(progress);
+      const fill = document.createElement("div");
+      fill.className = "client-progress-fill";
+      fill.style.width = progressValue + "%";
+
+      track.appendChild(fill);
+      progress.appendChild(progressLabel);
+      progress.appendChild(track);
+
+      card.append(title, description, status, progress);
+
       if(project.updatedAt && project.updatedAt.toDate){
         const updated = document.createElement("p");
-        updated.textContent = "Last updated: " + project.updatedAt.toDate().toLocaleDateString("en-IN");
+        updated.textContent =
+          "Last updated: " +
+          project.updatedAt.toDate().toLocaleDateString("en-IN");
         card.appendChild(updated);
       }
 
@@ -2201,26 +2011,163 @@ card.appendChild(progress);
     });
 
   }catch(error){
-    projectsBox.textContent = "Unable to load projects. Please try again later.";
-    console.error("Project loading error:",error);
+    console.error("Project loading error:", error);
+    projectsBox.textContent =
+      "Unable to load projects. Please try again later.";
   }
 }
 
-/* LOGOUT */
-document.getElementById("clientLogoutBtn").addEventListener("click",async function(){
+function setupAuthEvents(authModule, dbModule){
+
+  document.getElementById("clientSignupForm")
+  .addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    if(!name){
+      showMessage("Please enter your name.");
+      return;
+    }
+
+    try{
+      showMessage("Creating your account...");
+
+      const result =
+        await authModule.createUserWithEmailAndPassword(
+          auth, email, password
+        );
+
+      await authModule.updateProfile(result.user, {
+        displayName:name
+      });
+
+      await saveClientProfile(result.user, name);
+      await showDashboard(result.user);
+
+    }catch(error){
+      console.error(error);
+      showMessage(error.message);
+    }
+  });
+
+  document.getElementById("clientLoginForm")
+  .addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    try{
+      showMessage("Logging in...");
+
+      const result =
+        await authModule.signInWithEmailAndPassword(
+          auth, email, password
+        );
+
+      await saveClientProfile(result.user);
+      await showDashboard(result.user);
+
+    }catch(error){
+      console.error(error);
+      showMessage(error.message);
+    }
+  });
+
+  document.getElementById("googleLoginBtn")
+  .addEventListener("click", async function(){
+    try{
+      showMessage("Connecting to Google...");
+
+      const provider = new authModule.GoogleAuthProvider();
+
+      const result =
+        await authModule.signInWithPopup(auth, provider);
+
+      await saveClientProfile(result.user);
+      await showDashboard(result.user);
+
+    }catch(error){
+      console.error(error);
+      showMessage(error.message);
+    }
+  });
+
+  document.getElementById("forgotPasswordBtn")
+  .addEventListener("click", async function(){
+    const email = document.getElementById("loginEmail").value.trim();
+
+    if(!email){
+      showMessage("Enter your email in the login email field first.");
+      return;
+    }
+
+    try{
+      await authModule.sendPasswordResetEmail(auth, email);
+      showMessage("Password reset email sent. Please check your inbox.");
+
+    }catch(error){
+      console.error(error);
+      showMessage(error.message);
+    }
+  });
+
+  document.getElementById("clientLogoutBtn")
+  .addEventListener("click", async function(){
+    try{
+      await authModule.signOut(auth);
+
+      authView.hidden = false;
+      dashboardView.hidden = true;
+
+      showMessage("You have logged out successfully.");
+
+    }catch(error){
+      showMessage(error.message);
+    }
+  });
+}
+
+async function openClientPortal(){
+  modal.hidden = false;
+  authView.hidden = false;
+  dashboardView.hidden = true;
+
+  showMessage("Loading secure client portal...");
+
   try{
-    await signOut(auth);
-    authView.hidden = false;
-    dashboardView.hidden = true;
-    showMessage("You have logged out successfully.");
+    await loadFirebase();
+
+    if(currentUser){
+      await showDashboard(currentUser);
+    }else{
+      showMessage("");
+    }
+
   }catch(error){
-    showMessage(error.message);
+    console.error("Firebase loading error:", error);
+    showMessage("Unable to load login. Please refresh and try again.");
   }
+}
+
+document.getElementById("clientLoginBtn")
+.addEventListener("click", function(event){
+  event.preventDefault();
+  openClientPortal();
 });
 
-/* AUTH STATE */
-onAuthStateChanged(auth,function(user){
-  currentUser = user;
+document.getElementById("clientClose")
+.addEventListener("click", function(){
+  modal.hidden = true;
+});
+
+modal.addEventListener("click", function(event){
+  if(event.target === modal){
+    modal.hidden = true;
+  }
 });
 </script>
 
