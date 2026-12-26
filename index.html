@@ -1816,58 +1816,44 @@ document.querySelectorAll(".faq-question").forEach(function(button){
   });
 });
 
-/* PROJECT PLANNER */
-document.getElementById("plannerBtn").addEventListener("click",function(){
 
-  const type = document.getElementById("projectType").value;
-  const sub = document.getElementById("subService").value;
-  const feature = document.getElementById("features").value;
-  const budget = document.getElementById("budget").value;
-  const details = document.getElementById("details").value.trim();
+/* ==========================================
+   ROYAL DIGITAL SOLUTIONS
+   PROJECT PLANNER + SUB SERVICE + WHATSAPP
+========================================== */
 
-  if(!type){
-    alert("Please select your project type.");
-    document.getElementById("projectType").focus();
-    return;
-  }
-
-  if(
-    (type === "Advanced & Enterprise Websites" ||
-     type === "Special-purpose Websites") && !sub
-  ){
-    alert("Please select your website type.");
-    document.getElementById("subService").focus();
-    return;
-  }
-
-  const message =
-    "Hello Royal Digital Solutions!\n\n"+
-    "I would like to enquire about a project.\n\n"+
-    "Project Type: "+type+"\n"+
-    "Website Type: "+(sub||"Not applicable")+"\n"+
-    "Main Requirement: "+(feature||"Not selected")+"\n"+
-    "Approximate Budget: "+(budget||"Not specified")+"\n"+
-    "Additional Details: "+(details||"None")+"\n\n"+
-    "Please share the next steps.";
-
-  window.open(
-    "https://wa.me/919043567452?text="+encodeURIComponent(message),
-    "_blank"
-  );
-
-});
-
-
-/* PROJECT SUB SERVICE DROPDOWN */
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
 
   const projectType = document.getElementById("projectType");
   const subServiceBox = document.getElementById("subServiceBox");
   const subService = document.getElementById("subService");
+  const plannerBtn = document.getElementById("plannerBtn");
 
-  if (!projectType || !subServiceBox || !subService) return;
+  const features = document.getElementById("features");
+  const budget = document.getElementById("budget");
+  const details = document.getElementById("details");
+
+
+  /* CHECK REQUIRED ELEMENTS */
+
+  if (
+    !projectType ||
+    !subServiceBox ||
+    !subService ||
+    !plannerBtn ||
+    !features ||
+    !budget ||
+    !details
+  ) {
+    console.error("Project Planner: Required HTML elements missing.");
+    return;
+  }
+
+
+  /* SUB SERVICE DATA */
 
   const subServices = {
+
     "Advanced & Enterprise Websites": [
       "SaaS Websites",
       "Job Portals",
@@ -1875,6 +1861,7 @@ document.getElementById("plannerBtn").addEventListener("click",function(){
       "CRM Systems",
       "ERP Systems"
     ],
+
     "Special-purpose Websites": [
       "Landing Pages",
       "Event Websites",
@@ -1882,18 +1869,26 @@ document.getElementById("plannerBtn").addEventListener("click",function(){
       "Online Directories",
       "Web Applications"
     ]
+
   };
+
+
+  /* UPDATE SUB SERVICE DROPDOWN */
 
   function updateSubServices() {
 
     const selectedOption =
       projectType.options[projectType.selectedIndex];
 
-    const selectedValue = selectedOption.value.trim();
-    const selectedText = selectedOption.textContent.trim();
+    const selectedValue =
+      selectedOption ? selectedOption.value.trim() : "";
+
+    const selectedText =
+      selectedOption ? selectedOption.textContent.trim() : "";
 
     const options =
-      subServices[selectedValue] || subServices[selectedText];
+      subServices[selectedValue] ||
+      subServices[selectedText];
 
     subService.innerHTML =
       '<option value="">Select website type</option>';
@@ -1901,23 +1896,123 @@ document.getElementById("plannerBtn").addEventListener("click",function(){
     if (options) {
 
       options.forEach(function (item) {
+
         const option = document.createElement("option");
+
         option.value = item;
         option.textContent = item;
+
         subService.appendChild(option);
+
       });
 
       subServiceBox.style.display = "block";
 
     } else {
+
       subServiceBox.style.display = "none";
+      subService.value = "";
+
     }
+
   }
 
-  projectType.addEventListener("change", updateSubServices);
+
+  /* SERVICE CHANGE EVENT */
+
+  projectType.addEventListener("change", function () {
+
+    updateSubServices();
+
+  });
+
+
+  /* INITIAL DROPDOWN SETUP */
+
   updateSubServices();
 
-})();
+
+  /* WHATSAPP PROJECT PLANNER */
+
+  plannerBtn.addEventListener("click", function () {
+
+    const type = projectType.value.trim();
+    const sub = subService.value.trim();
+    const feature = features.value.trim();
+    const selectedBudget = budget.value.trim();
+    const additionalDetails = details.value.trim();
+
+
+    /* VALIDATE MAIN SERVICE */
+
+    if (!type) {
+
+      alert("Please select your project type.");
+
+      projectType.focus();
+
+      return;
+
+    }
+
+
+    /* VALIDATE SUB SERVICE */
+
+    const selectedOption =
+      projectType.options[projectType.selectedIndex];
+
+    const selectedText =
+      selectedOption.textContent.trim();
+
+    const requiresSubService =
+      !!(subServices[type] || subServices[selectedText]);
+
+    if (requiresSubService && !sub) {
+
+      alert("Please select your website type.");
+
+      subService.focus();
+
+      return;
+
+    }
+
+
+    /* CREATE WHATSAPP MESSAGE */
+
+    const message =
+
+      "Hello Royal Digital Solutions!\n\n" +
+
+      "I would like to enquire about a project.\n\n" +
+
+      "Project Type: " + type + "\n" +
+
+      "Website Type: " + (sub || "Not applicable") + "\n" +
+
+      "Main Requirement: " + (feature || "Not selected") + "\n" +
+
+      "Approximate Budget: " + (selectedBudget || "Not specified") + "\n" +
+
+      "Additional Details: " + (additionalDetails || "None") + "\n\n" +
+
+      "Please share the next steps.";
+
+
+    /* OPEN WHATSAPP */
+
+    const whatsappURL =
+      "https://wa.me/919043567452?text=" +
+      encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+  });
+
+
+  console.log("Royal Digital Solutions Project Planner Ready!");
+
+});
 
 /* CONTACT FORM */
 document.getElementById("contactForm").addEventListener("submit",function(event){
