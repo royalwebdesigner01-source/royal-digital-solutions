@@ -1357,18 +1357,71 @@ font-size:25px;
 <!-- SERVICES -->
 <section class="section" id="services">
   <div class="container">
+
     <div class="section-heading">
       <div class="eyebrow">WHAT WE DO</div>
-      <h2>Our <span class="gold">Services</span></h2>
-      <p>Digital solutions designed to support your business goals and online presence.</p>
+      <h2>Our Digital <span class="gold">Services</span></h2>
+      <p>Complete digital solutions to build, grow and transform your online presence.</p>
     </div>
+
     <div class="cards">
-      <div class="card reveal"><div class="card-icon">◈</div><h3>Website Design</h3><p>Attractive, modern and user-friendly website designs for businesses and individuals.</p></div>
-      <div class="card reveal delay-1"><div class="card-icon">⌘</div><h3>Website Development</h3><p>Responsive websites built with suitable technologies and project requirements.</p></div>
-      <div class="card reveal delay-2"><div class="card-icon">▣</div><h3>Business Websites</h3><p>Professional websites to present your business, services and contact information.</p></div>
-      <div class="card reveal"><div class="card-icon">↗</div><h3>Landing Pages</h3><p>Focused landing pages for products, services, campaigns and promotions.</p></div>
-      <div class="card reveal delay-1"><div class="card-icon">◎</div><h3>Android App Development</h3><p>Android application solutions based on project scope and technical feasibility.</p></div>
-      <div class="card reveal delay-2"><div class="card-icon">⚙</div><h3>Website Maintenance</h3><p>Website updates, content changes and maintenance support as agreed.</p></div>
+
+      <div class="card reveal">
+        <div class="card-icon">◈</div>
+        <h3>01. Website Design</h3>
+        <p>Modern, elegant and user-friendly website designs that create a powerful first impression for your brand.</p>
+      </div>
+
+      <div class="card reveal delay-1">
+        <div class="card-icon">⌘</div>
+        <h3>02. Website Development</h3>
+        <p>Responsive, fast and functional websites developed using modern web technologies.</p>
+      </div>
+
+      <div class="card reveal delay-2">
+        <div class="card-icon">🛒</div>
+        <h3>03. E-Commerce Website Development</h3>
+        <p>Online shopping platforms with product catalogues, shopping carts and order management features.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon">↗</div>
+        <h3>04. SEO Services</h3>
+        <p>Search engine optimization solutions to improve website visibility, technical SEO and online discoverability.</p>
+      </div>
+
+      <div class="card reveal delay-1">
+        <div class="card-icon">✧</div>
+        <h3>05. Logo Design & Branding</h3>
+        <p>Creative logo designs and visual brand identity solutions that help your business stand out.</p>
+      </div>
+
+      <div class="card reveal delay-2">
+        <div class="card-icon">◫</div>
+        <h3>06. Advanced & Enterprise Websites</h3>
+        <p>Powerful and scalable digital platforms for advanced business operations and enterprise requirements.</p>
+        <ul class="check-list">
+          <li>SaaS Platforms</li>
+          <li>Job Portals</li>
+          <li>Classified Websites</li>
+          <li>CRM Systems</li>
+          <li>ERP Systems</li>
+        </ul>
+      </div>
+
+      <div class="card reveal delay-3">
+        <div class="card-icon">⚙</div>
+        <h3>07. Special-purpose Websites</h3>
+        <p>Custom digital platforms designed for specific industries, communities and business purposes.</p>
+        <ul class="check-list">
+          <li>Landing Pages</li>
+          <li>Event Websites</li>
+          <li>NGO Websites</li>
+          <li>Online Directories</li>
+          <li>Web Applications</li>
+        </ul>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1513,18 +1566,25 @@ font-size:25px;
       <p>Choose your project requirements below. We will discuss the scope and provide a suitable quotation.</p>
       <div class="field">
         <label for="projectType">What type of project do you need?</label>
-        <select id="projectType">
-          <option value="">Select project type</option>
-          <option>Business Website</option>
-          <option>Personal Website</option>
-          <option>Restaurant Website</option>
-          <option>E-Commerce Website</option>
-          <option>Landing Page</option>
-          <option>Android Application</option>
-          <option>Website Maintenance</option>
-          <option>Other Digital Service</option>
-        </select>
+        
+<select id="projectType">
+  <option value="">Select a service</option>
+  <option>Website Design</option>
+  <option>Website Development</option>
+  <option>E-Commerce Website Development</option>
+  <option>SEO Services</option>
+  <option>Logo Design & Branding</option>
+  <option>Advanced & Enterprise Websites</option>
+  <option>Special-purpose Websites</option>
+</select>
+
       </div>
+<div class="field" id="subServiceBox" style="display:none;">
+  <label for="subService">Select Website Type</label>
+  <select id="subService">
+    <option value="">Select website type</option>
+  </select>
+</div>
       <div class="field">
         <label for="features">What features do you need?</label>
         <select id="features">
@@ -1758,10 +1818,12 @@ document.querySelectorAll(".faq-question").forEach(function(button){
 
 /* PROJECT PLANNER */
 document.getElementById("plannerBtn").addEventListener("click",function(){
-  const type=document.getElementById("projectType").value;
-  const feature=document.getElementById("features").value;
-  const budget=document.getElementById("budget").value;
-  const details=document.getElementById("details").value.trim();
+
+  const type = document.getElementById("projectType").value;
+  const sub = document.getElementById("subService").value;
+  const feature = document.getElementById("features").value;
+  const budget = document.getElementById("budget").value;
+  const details = document.getElementById("details").value.trim();
 
   if(!type){
     alert("Please select your project type.");
@@ -1769,10 +1831,20 @@ document.getElementById("plannerBtn").addEventListener("click",function(){
     return;
   }
 
-  const message=
+  if(
+    (type === "Advanced & Enterprise Websites" ||
+     type === "Special-purpose Websites") && !sub
+  ){
+    alert("Please select your website type.");
+    document.getElementById("subService").focus();
+    return;
+  }
+
+  const message =
     "Hello Royal Digital Solutions!\n\n"+
     "I would like to enquire about a project.\n\n"+
     "Project Type: "+type+"\n"+
+    "Website Type: "+(sub||"Not applicable")+"\n"+
     "Main Requirement: "+(feature||"Not selected")+"\n"+
     "Approximate Budget: "+(budget||"Not specified")+"\n"+
     "Additional Details: "+(details||"None")+"\n\n"+
@@ -1782,6 +1854,7 @@ document.getElementById("plannerBtn").addEventListener("click",function(){
     "https://wa.me/919043567452?text="+encodeURIComponent(message),
     "_blank"
   );
+
 });
 
 /* CONTACT FORM */
@@ -2197,6 +2270,55 @@ modal.addEventListener("click", function(event){
   }
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+  const projectType = document.getElementById("projectType");
+  const subServiceBox = document.getElementById("subServiceBox");
+  const subService = document.getElementById("subService");
+
+  const subServices = {
+    "Advanced & Enterprise Websites": [
+      "SaaS Websites",
+      "Job Portals",
+      "Classified Websites",
+      "CRM Systems",
+      "ERP Systems"
+    ],
+
+    "Special-purpose Websites": [
+      "Landing Pages",
+      "Event Websites",
+      "NGO Websites",
+      "Online Directories",
+      "Web Applications"
+    ]
+  };
+
+  projectType.addEventListener("change", function () {
+
+    const selectedService = projectType.value;
+    const options = subServices[selectedService];
+
+    subService.innerHTML =
+      '<option value="">Select website type</option>';
+
+    if (options) {
+      options.forEach(function (item) {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        subService.appendChild(option);
+      });
+
+      subServiceBox.style.display = "block";
+    } else {
+      subServiceBox.style.display = "none";
+    }
+
+  });
+
+});
+</script>
 </body>
 </html>
