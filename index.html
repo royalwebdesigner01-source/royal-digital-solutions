@@ -1857,6 +1857,68 @@ document.getElementById("plannerBtn").addEventListener("click",function(){
 
 });
 
+
+/* PROJECT SUB SERVICE DROPDOWN */
+(function () {
+
+  const projectType = document.getElementById("projectType");
+  const subServiceBox = document.getElementById("subServiceBox");
+  const subService = document.getElementById("subService");
+
+  if (!projectType || !subServiceBox || !subService) return;
+
+  const subServices = {
+    "Advanced & Enterprise Websites": [
+      "SaaS Websites",
+      "Job Portals",
+      "Classified Websites",
+      "CRM Systems",
+      "ERP Systems"
+    ],
+    "Special-purpose Websites": [
+      "Landing Pages",
+      "Event Websites",
+      "NGO Websites",
+      "Online Directories",
+      "Web Applications"
+    ]
+  };
+
+  function updateSubServices() {
+
+    const selectedOption =
+      projectType.options[projectType.selectedIndex];
+
+    const selectedValue = selectedOption.value.trim();
+    const selectedText = selectedOption.textContent.trim();
+
+    const options =
+      subServices[selectedValue] || subServices[selectedText];
+
+    subService.innerHTML =
+      '<option value="">Select website type</option>';
+
+    if (options) {
+
+      options.forEach(function (item) {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        subService.appendChild(option);
+      });
+
+      subServiceBox.style.display = "block";
+
+    } else {
+      subServiceBox.style.display = "none";
+    }
+  }
+
+  projectType.addEventListener("change", updateSubServices);
+  updateSubServices();
+
+})();
+
 /* CONTACT FORM */
 document.getElementById("contactForm").addEventListener("submit",function(event){
   event.preventDefault();
